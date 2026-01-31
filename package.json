@@ -1,0 +1,16 @@
+{
+  "name": "sijatha-portfolio",
+  "version": "1.0.0",
+  "description": "Sijatha's Portfolio Website",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server . -p 8080 -o",
+    "start": "npx http-server . -p 8080"
+  },
+  "keywords": [
+    "portfolio",
+    "website"
+  ],
+  "author": "Sijatha",
+  "license": "MIT"
+}
