@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Data Scientist — Production ML & Applied AI</title>
+    <meta name="description" content="AI Data Scientist building models that ship and scale. Focused on production ML, interpretability, and long-term performance.">
+    <meta name="keywords" content="AI, machine learning, data science, production ML, applied AI, model deployment, NLP, forecasting">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <div class="nav-brand">Sujatha Pambala</div>
+        <ul class="nav-menu">
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="#approach">Approach</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" role="switch" aria-checked="false">
+            <span class="toggle-track">
+                <span class="toggle-knob"></span>
+            </span>
+        </button>
+    </div>
+</nav>
+
+<!-- 1. HERO SECTION -->
+<section id="hero" class="hero">
+    <div class="hero-container">
+        <div class="hero-grid">
+            <!-- Left Column: Primary Content -->
+            <div class="hero-primary">
+                <h1 class="hero-headline reveal-on-scroll">Data Scientist building production ML systems</h1>
+                
+                <h2 class="hero-subheadline reveal-on-scroll">Shipping scalable models from messy data to real users</h2>
+                
+                <ul class="hero-proof">
+                    <li class="reveal-on-scroll">Owns models end-to-end: data → modeling → deployment → monitoring</li>
+                    <li class="reveal-on-scroll">Experience with real-world constraints, drift, retraining, and iteration</li>
+                    <li class="reveal-on-scroll">Builds systems teams trust in production</li>
+                </ul>
+                
+                <div class="hero-ctas">
+                    <a href="#projects" class="cta-primary reveal-on-scroll">Explore Model Work</a>
+                    <a href="#contact" class="cta-secondary reveal-on-scroll">Get in Touch</a>
+                </div>
+            </div>
+            
+            <!-- Right Column: Profile Block -->
+            <aside class="hero-profile">
+                <div class="hero-profile-inner">
+                    <div class="profile-photo">
+                        <img src="assets/profile.jpg" alt="Sujatha Pambala - Data Scientist" />
+                    </div>
+                    <div class="profile-info">
+                        <h3 class="profile-name reveal-on-scroll">Sujatha Pambala</h3>
+                        <p class="profile-role reveal-on-scroll">Data Scientist · Production ML</p>
+                        <p class="profile-description reveal-on-scroll">Focused on building and operating production ML systems. Experience taking models from messy data through deployment, monitoring, and iteration in real-world environments.</p>
+                        <div class="profile-links">
+                            <a href="https://www.linkedin.com/in/sujatha-pambala-8ba1bb389/" target="_blank" rel="noopener noreferrer" class="profile-linkedin">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                                <span>LinkedIn Profile</span>
+                            </a>
+                        </div>
+                        <p class="profile-meta reveal-on-scroll">Open to Data Scientist / Applied ML roles</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- IMPACT AT A GLANCE -->
+<section id="impact" class="impact-section">
+    <div class="container">
+        <h2 class="section-title">Impact at a Glance</h2>
+        
+        <div class="impact-grid">
+            
+            <div class="impact-card">
+                <h3 class="impact-headline">32% reduction in forecast error</h3>
+                <p class="impact-description">Rebuilt a legacy demand forecasting pipeline using gradient boosting with feature engineering tailored to seasonal patterns and promotional cycles.</p>
+                <p class="impact-context">Retail supply chain · 50M+ daily predictions · Production since 2022</p>
+            </div>
+            
+            <div class="impact-card">
+                <h3 class="impact-headline">$1.2M annual savings in operational costs</h3>
+                <p class="impact-description">Developed an anomaly detection system for equipment sensor data, enabling predictive maintenance and reducing unplanned downtime by 40%.</p>
+                <p class="impact-context">Manufacturing · Real-time streaming pipeline · Cross-functional deployment</p>
+            </div>
+            
+            <div class="impact-card">
+                <h3 class="impact-headline">2.4x improvement in model refresh velocity</h3>
+                <p class="impact-description">Designed a modular retraining framework with automated drift detection, cutting time-to-production for model updates from weeks to days.</p>
+                <p class="impact-context">MLOps · CI/CD integration · Adopted across three product teams</p>
+            </div>
+            
+            <div class="impact-card">
+                <h3 class="impact-headline">18-point lift in lead conversion rate</h3>
+                <p class="impact-description">Built a propensity scoring model integrating behavioral signals and CRM data, prioritizing high-intent prospects for sales outreach.</p>
+                <p class="impact-context">B2B SaaS · A/B validated · Serving 200K+ monthly predictions</p>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED CASE STUDIES -->
+<section id="case-studies" class="case-studies-section">
+    <div class="container">
+        <h2 class="section-title">Featured Case Studies</h2>
+        <p class="section-subtitle">Selected projects demonstrating end-to-end ownership and measurable outcomes.</p>
+        
+        <div class="case-studies-grid">
+            
+            <article class="case-study-card">
+                <h3 class="case-study-title">Reducing Customer Churn Through Early Warning Signals</h3>
+                <p class="case-study-problem"><strong>Challenge:</strong> A subscription business faced 22% annual churn with no visibility into at-risk accounts until cancellation.</p>
+                <p class="case-study-approach"><strong>Approach:</strong> Built a survival analysis model combining usage patterns, support interactions, and billing signals to flag at-risk customers 60+ days before churn.</p>
+                <p class="case-study-outcome"><strong>Outcome:</strong> 28% reduction in voluntary churn within six months; model now informs proactive retention outreach for 150K+ accounts.</p>
+                <button class="case-study-cta" data-case-study="churn">View full case study →</button>
+            </article>
+            
+            <article class="case-study-card">
+                <h3 class="case-study-title">Optimizing Inventory Allocation Across Distribution Centers</h3>
+                <p class="case-study-problem"><strong>Challenge:</strong> Regional stockouts and overstocks were costing millions annually due to static allocation rules that ignored local demand patterns.</p>
+                <p class="case-study-approach"><strong>Approach:</strong> Developed a demand-aware allocation engine using hierarchical forecasting and constraint optimization, integrated into the existing ERP workflow.</p>
+                <p class="case-study-outcome"><strong>Outcome:</strong> 19% improvement in fill rate and $2.1M reduction in dead stock; adopted across 12 distribution centers.</p>
+                <button class="case-study-cta" data-case-study="inventory">View full case study →</button>
+            </article>
+            
+            <article class="case-study-card">
+                <h3 class="case-study-title">Accelerating Document Review for Compliance Teams</h3>
+                <p class="case-study-problem"><strong>Challenge:</strong> Manual review of regulatory filings consumed 400+ analyst hours monthly, delaying submissions and increasing risk exposure.</p>
+                <p class="case-study-approach"><strong>Approach:</strong> Designed a document classification and extraction pipeline to auto-route filings and surface key clauses, with human-in-the-loop validation.</p>
+                <p class="case-study-outcome"><strong>Outcome:</strong> 65% reduction in review time with 97% routing accuracy; freed analysts for higher-value interpretation work.</p>
+                <button class="case-study-cta" data-case-study="compliance">View full case study →</button>
+            </article>
+            
+        </div>
+    </div>
+</section>
+
+<!-- 2. CORE CAPABILITIES -->
+<section id="capabilities" class="capabilities">
+    <div class="container">
+        <h2 class="section-title">Core Capabilities</h2>
+        <p class="section-subtitle">Skills validated through production systems and measurable outcomes.</p>
+        
+        <div class="capabilities-summary-grid">
+            
+            <!-- Capability Summary Card 1 -->
+            <div class="capability-summary-card">
+                <h3 class="capability-summary-title">Machine Learning</h3>
+                <p class="capability-summary-impact">
+                    Owns end-to-end model development from feature engineering through production deployment at scale.
+                </p>
+                <p class="capability-summary-scope">
+                    <span class="scope-label">Scope:</span> Classification, regression, clustering, ensembles, hyperparameter optimization
+                </p>
+            </div>
+            
+            <!-- Capability Summary Card 2 -->
+            <div class="capability-summary-card">
+                <h3 class="capability-summary-title">Generative AI & LLMs</h3>
+                <p class="capability-summary-impact">
+                    Ships LLM-powered features including retrieval-augmented generation, summarization, and conversational systems.
+                </p>
+                <p class="capability-summary-scope">
+                    <span class="scope-label">Scope:</span> OpenAI API, prompt engineering, RAG pipelines, fine-tuning, embeddings
+                </p>
+            </div>
+            
+            <!-- Capability Summary Card 3 -->
+            <div class="capability-summary-card">
+                <h3 class="capability-summary-title">NLP & Computer Vision</h3>
+                <p class="capability-summary-impact">
+                    Deploys transformer and CNN architectures for text classification, entity extraction, and image analysis.
+                </p>
+                <p class="capability-summary-scope">
+                    <span class="scope-label">Scope:</span> BERT, transformers, object detection, semantic segmentation, OCR
+                </p>
+            </div>
+            
+            <!-- Capability Summary Card 4 -->
+            <div class="capability-summary-card">
+                <h3 class="capability-summary-title">Data Science & Analytics</h3>
+                <p class="capability-summary-impact">
+                    Translates complex data into decisions through rigorous experimentation and statistical validation.
+                </p>
+                <p class="capability-summary-scope">
+                    <span class="scope-label">Scope:</span> A/B testing, time-series forecasting, causal inference, statistical modeling
+                </p>
+            </div>
+            
+            <!-- Capability Summary Card 5 -->
+            <div class="capability-summary-card">
+                <h3 class="capability-summary-title">MLOps & Deployment</h3>
+                <p class="capability-summary-impact">
+                    Operates production ML systems with monitoring, drift detection, and automated retraining.
+                </p>
+                <p class="capability-summary-scope">
+                    <span class="scope-label">Scope:</span> Docker, Kubernetes, MLflow, CI/CD, model serving, observability
+                </p>
+            </div>
+            
+            <!-- Capability Summary Card 6 -->
+            <div class="capability-summary-card">
+                <h3 class="capability-summary-title">Full-Stack Python Development</h3>
+                <p class="capability-summary-impact">
+                    Builds complete data applications from ingestion pipelines to APIs and interactive dashboards.
+                </p>
+                <p class="capability-summary-scope">
+                    <span class="scope-label">Scope:</span> FastAPI, Flask, Pandas, NumPy, Streamlit, PostgreSQL
+                </p>
+            </div>
+            
+        </div>
+        
+        <!-- Section-Level CTA -->
+        <div class="section-cta">
+            <button class="section-detail-trigger" data-section="capabilities" aria-label="See how these connect in practice">
+                See how these connect in practice →
+            </button>
+        </div>
+        
+        <!-- Detailed Version (Hidden by Default) -->
+        <div class="section-detailed" id="capabilities-detailed" hidden>
+            <div class="detailed-container">
+                <button class="detailed-back" data-section="capabilities" aria-label="Back to summary">
+                    ← Back to summary
+                </button>
+                
+                <div class="detailed-header">
+                    <h2 class="detailed-title">How These Capabilities Connect</h2>
+                    <p class="detailed-subtitle">Production ML requires integrated skills, not isolated expertise.</p>
+                </div>
+                
+                <div class="detailed-cards-grid">
+                    
+                    <!-- Card 1: Data to Deployment -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Data to Deployment Cycle</h3>
+                        <p class="detailed-card-text">Data quality is the foundation. Without clean, representative data, sophisticated models fail.</p>
+                        <ul class="detailed-card-list">
+                            <li><strong>Data pipelines</strong> feed automated retraining with fresh, validated data</li>
+                            <li><strong>Feature engineering</strong> transforms raw signals into predictive inputs</li>
+                            <li><strong>Drift detection</strong> catches distribution shifts before accuracy degrades</li>
+                        </ul>
+                        <p class="detailed-card-callout">Trade-off: Complex features add 10–50ms latency. Worth it when performance gains justify maintenance cost.</p>
+                    </div>
+                    
+                    <!-- Card 2: Model Choice = Architecture Choice -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Model Choice Shapes Architecture</h3>
+                        <p class="detailed-card-text">Algorithm selection ripples through infrastructure, cost, and team capability requirements.</p>
+                        <ul class="detailed-card-list">
+                            <li><strong>Latency:</strong> Tree models → milliseconds; deep learning → may need GPUs</li>
+                            <li><strong>Interpretability:</strong> SHAP for trees; attention maps for neural nets</li>
+                            <li><strong>Cost:</strong> Simple models cost pennies; LLMs cost thousands monthly</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Card 3: Simplicity Wins -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">When Simpler Models Win</h3>
+                        <p class="detailed-card-text">Deep ensemble: 94.2% accuracy, 200ms latency. XGBoost with better features: 93.8% accuracy, 8ms latency.</p>
+                        <ul class="detailed-card-list">
+                            <li>0.4% accuracy drop was negligible</li>
+                            <li>25× latency improvement was transformative</li>
+                            <li>Debugging and onboarding complexity dropped significantly</li>
+                        </ul>
+                        <p class="detailed-card-callout">Start simple. Scale complexity only when justified by measurable gains.</p>
+                    </div>
+                    
+                    <!-- Card 4: Model Monitoring -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Production Monitoring & Drift</h3>
+                        <p class="detailed-card-text">Deployment is the beginning, not the end. Models degrade as data patterns shift.</p>
+                        <ul class="detailed-card-list">
+                            <li>Prediction confidence flags drift before accuracy drops</li>
+                            <li>Automated retraining keeps models current without manual work</li>
+                            <li>A/B testing new versions prevents bad deploys from affecting all users</li>
+                        </ul>
+                        <p class="detailed-card-callout">Solution: Weekly retraining with 30-day rolling windows, plus shadow deployment for validation.</p>
+                    </div>
+                    
+                    <!-- Card 5: Data Science Bridge -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Data Science as the Bridge</h3>
+                        <p class="detailed-card-text">Statistical rigor connects exploratory analysis to production models and business decisions.</p>
+                        <ul class="detailed-card-list">
+                            <li><strong>Exploration</strong> reveals patterns that guide feature engineering</li>
+                            <li><strong>A/B testing</strong> validates whether model changes deliver real value</li>
+                            <li><strong>Causal inference</strong> separates correlation from actionable drivers</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Card 6: Decision Framework -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">ML Decision Framework</h3>
+                        <p class="detailed-card-text">These capabilities require judgment under uncertainty. No formulaic answers exist.</p>
+                        <ul class="detailed-card-list">
+                            <li><strong>Define metrics:</strong> Accuracy? Latency? Interpretability? Cost?</li>
+                            <li><strong>Identify constraints:</strong> Data, compute, timeline, compliance</li>
+                            <li><strong>Start simple:</strong> Baselines establish floors before complexity</li>
+                            <li><strong>Document assumptions:</strong> What must stay true for this to work?</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. HOW I THINK -->
+<section id="approach" class="approach">
+    <div class="container">
+        <h2 class="section-title">How I Approach Problems</h2>
+        <p class="section-subtitle">Principles shaped by production constraints and real-world trade-offs.</p>
+        
+        <div class="approach-cards-grid">
+            
+            <div class="approach-card">
+                <h3 class="approach-card-title">Start Simple, Scale Deliberately</h3>
+                <p class="approach-card-text">Baseline models first. Complexity follows only when gains justify long-term maintenance cost.</p>
+            </div>
+            
+            <div class="approach-card">
+                <h3 class="approach-card-title">Data Quality Over Algorithm Choice</h3>
+                <p class="approach-card-text">Clean data with strong features outperforms sophisticated algorithms on messy inputs.</p>
+            </div>
+            
+            <div class="approach-card">
+                <h3 class="approach-card-title">Assume Drift, Build for Adaptation</h3>
+                <p class="approach-card-text">Production models degrade as distributions shift. Monitoring and retraining are infrastructure—not afterthoughts.</p>
+            </div>
+            
+            <div class="approach-card">
+                <h3 class="approach-card-title">Interpretability Enables Adoption</h3>
+                <p class="approach-card-text">Stakeholders act on models they understand. Explainability transforms predictions into trusted decision inputs.</p>
+            </div>
+            
+            <div class="approach-card">
+                <h3 class="approach-card-title">Validate Before You Ship</h3>
+                <p class="approach-card-text">A/B tests and shadow deployments catch regressions before users see them.</p>
+            </div>
+            
+            <div class="approach-card">
+                <h3 class="approach-card-title">Optimize for Team Understanding</h3>
+                <p class="approach-card-text">Document assumptions, share context, and build for the engineers who maintain it next.</p>
+            </div>
+            
+        </div>
+        
+        <!-- Section-Level CTA -->
+        <div class="section-cta">
+            <button class="section-detail-trigger" data-section="approach" aria-label="See reasoning behind these principles">
+                See the reasoning behind these →
+            </button>
+        </div>
+        
+        <!-- Detailed Version (Hidden by Default) -->
+        <div class="section-detailed" id="approach-detailed" hidden>
+            <div class="detailed-container">
+                <button class="detailed-back" data-section="approach" aria-label="Back to summary">
+                    ← Back to summary
+                </button>
+                
+                <div class="detailed-header">
+                    <h2 class="detailed-title">Principles in Practice</h2>
+                    <p class="detailed-subtitle">Real trade-offs, failures, and decisions from production systems.</p>
+                </div>
+                
+                <div class="detailed-cards-grid">
+                    
+                    <!-- Card 1: Trade-offs First -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Trade-offs Before Trends</h3>
+                        <p class="detailed-card-text">Start with guarantees, not benchmarks. CAP theorem isn't trivia—it's a forcing function for understanding what you're giving up.</p>
+                        <ul class="detailed-card-list">
+                            <li><strong>DynamoDB vs PostgreSQL:</strong> Team wanted "modern" NoSQL for financial data</li>
+                            <li><strong>Trade-off:</strong> Eventual consistency would require complex conflict handling</li>
+                            <li><strong>Decision:</strong> PostgreSQL with read replicas; complexity stays in the database</li>
+                        </ul>
+                        <p class="detailed-card-callout">Shipped 2 months faster. Avoided 6 months of consistency debugging.</p>
+                    </div>
+                    
+                    <!-- Card 2: Observability -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Observability Is Infrastructure</h3>
+                        <p class="detailed-card-text">Instrumentation isn't overhead—it's how confidence in production is maintained.</p>
+                        <ul class="detailed-card-list">
+                            <li><strong>Failure:</strong> Shipped a cache layer without distributed tracing</li>
+                            <li><strong>Cost:</strong> 3 weeks debugging; wrong hypotheses from logs alone</li>
+                            <li><strong>Root cause:</strong> Network serialization, not cache misses</li>
+                        </ul>
+                        <p class="detailed-card-callout">Now: No merge without metrics, correlation IDs, and trace instrumentation.</p>
+                    </div>
+                    
+                    <!-- Card 3: Failure Planning -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Plan for Failure</h3>
+                        <p class="detailed-card-text">The best postmortems ask: "What assumptions in our design turned out to be wrong?"</p>
+                        <ul class="detailed-card-list">
+                            <li><strong>Problem:</strong> Retry storm during database slowdown made outage worse</li>
+                            <li><strong>Solution:</strong> Circuit breakers—but false positives caused unnecessary failovers</li>
+                            <li><strong>Tuning:</strong> 3 profiles (aggressive, moderate, lenient) per service criticality</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Card 4: Simplicity -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Simplicity at the Right Layer</h3>
+                        <p class="detailed-card-text">A well-designed API looks trivial to use. Underneath: retry logic, circuit breaking, connection pooling.</p>
+                        <ul class="detailed-card-list">
+                            <li><strong>gRPC client library:</strong> External interface was one method call</li>
+                            <li><strong>Internal complexity:</strong> Service discovery, load balancing, backoff with jitter, tracing</li>
+                            <li><strong>Result:</strong> Teams adopted rapidly because it was easy to use correctly</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Card 5: Documentation -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Documentation Enables Reversibility</h3>
+                        <p class="detailed-card-text">The best architecture decisions are reversible because assumptions are documented clearly.</p>
+                        <ul class="detailed-card-list">
+                            <li><strong>ADR structure:</strong> Context, options, decision, consequences, reversibility</li>
+                            <li><strong>6 months later:</strong> Requirements changed; revisited the ADR</li>
+                            <li><strong>Outcome:</strong> Original decision still held—dodged a costly rewrite</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Card 6: Knowledge Transfer -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Systems Should Outlive Their Architects</h3>
+                        <p class="detailed-card-text">Success means becoming non-critical to a system you built.</p>
+                        <ul class="detailed-card-list">
+                            <li><strong>Handoff:</strong> Gave tracing system to junior engineer after launch</li>
+                            <li><strong>6 months later:</strong> They extended it in ways not anticipated—40% query improvement</li>
+                            <li><strong>Anti-pattern:</strong> Knowledge hoarding makes you hostage to your own system</li>
+                        </ul>
+                        <p class="detailed-card-callout">If junior engineers can own and extend it, the design succeeded.</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<!-- 4. WHY WORK WITH ME -->
+<section id="reliability" class="reliability">
+    <div class="container">
+        <h2 class="section-title">Why Work With Me</h2>
+        <p class="section-subtitle">What teams can rely on.</p>
+        
+        <div class="reliability-grid">
+            
+            <div class="reliability-card">
+                <h3 class="reliability-title">Sound Judgment Under Pressure</h3>
+                <p class="reliability-text">
+                    Calm decision-making during incidents affecting production systems. Prioritizes accuracy over speed when stakes are high.
+                </p>
+                <p class="reliability-anchor">
+                    <span class="anchor-label">Credibility:</span> Led incident response achieving sub-5-minute recovery; post-mortems cited decision quality as a key factor.
+                </p>
+            </div>
+            
+            <div class="reliability-card">
+                <h3 class="reliability-title">Ownership Beyond Deployment</h3>
+                <p class="reliability-text">
+                    Tracks system performance in production, identifies gaps in original designs, and addresses issues before they escalate.
+                </p>
+                <p class="reliability-anchor">
+                    <span class="anchor-label">Credibility:</span> Maintained a production system for 4 years post-launch; caught regressions before customer impact.
+                </p>
+            </div>
+            
+            <div class="reliability-card">
+                <h3 class="reliability-title">Clear, Early Communication</h3>
+                <p class="reliability-text">
+                    Surfaces risks early and documents decisions transparently. No surprises; status, trade-offs, and blockers are visible from the start.
+                </p>
+                <p class="reliability-anchor">
+                    <span class="anchor-label">Credibility:</span> Authored ADRs for 50+ systems; known for raising risk conversations before they become problems.
+                </p>
+            </div>
+            
+            <div class="reliability-card">
+                <h3 class="reliability-title">Long-Term Thinking</h3>
+                <p class="reliability-text">
+                    Designs for the next 3–5 years, not the next sprint. Accepts slower short-term progress to reduce long-term rework.
+                </p>
+                <p class="reliability-anchor">
+                    <span class="anchor-label">Credibility:</span> Led a 2-year migration that avoided a costly replatform in year three.
+                </p>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- 6.5 TECHNICAL STACK -->
+<section id="skills" class="tech-stack">
+    <div class="container">
+        <h2 class="section-title">Technical Stack</h2>
+        <p class="section-subtitle">Production-grade tools powering real systems</p>
+
+        <div class="stack-grid">
+            
+            <!-- Languages & Core -->
+            <div class="stack-group">
+                <h3 class="stack-group-label">Languages</h3>
+                <div class="stack-items">
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg>
+                        </div>
+                        <span class="stack-name">Python</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
+                        </div>
+                        <span class="stack-name">SQL</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.29 1.298.265 1.93-.024.988-.455 1.53-1.213 1.459-2.278"/></svg>
+                        </div>
+                        <span class="stack-name">Go</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>
+                        </div>
+                        <span class="stack-name">JavaScript</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>
+                        </div>
+                        <span class="stack-name">TypeScript</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ML & Data -->
+            <div class="stack-group">
+                <h3 class="stack-group-label">ML & Data</h3>
+                <div class="stack-items">
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zm-.94 4.91h1.89v1.397H14v1.43h-1.05v1.44h.63v1.44h-1.05v-.42c-.84.7-2.1.63-3.15 0v.42H8.33v-1.44h.63V7.727H7.91V6.297h1.05V4.91h1.89zm-.21 1.43h-.63v1.397h.63V6.34zm.84 1.397V6.34h.63v1.397h-.63zm-3.57 3.89h6.3v1.89H8.12v-1.89zm0 2.73h6.3v1.47h-1.26v1.47h-1.89v1.26h-1.89v-2.73h-1.26v-1.47z"/></svg>
+                        </div>
+                        <span class="stack-name">TensorFlow</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.005 0L4.952 7.053l2.126 2.126L12.005 4.25l4.928 4.929 2.126-2.126zm-9.18 9.178L0 12.005l2.825 2.827 2.826-2.827zm9.18 0l-2.826 2.827 2.826 2.827 2.827-2.827zM18.83 9.178l-2.826 2.827 2.826 2.827L21.656 12zm-6.825 6.845l-4.927-4.928-2.126 2.126L12.005 24l7.053-7.053-2.126-2.126z"/></svg>
+                        </div>
+                        <span class="stack-name">PyTorch</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.8 21.75A7.037 7.037 0 010 14.9c0-3.9 3.1-7.05 6.95-7.2.2-4.2 3.6-7.6 7.95-7.6 3.3 0 6.25 2.1 7.45 5.15.05.15.1.3.15.45-.1-.05-.25-.05-.35-.1a4.7 4.7 0 00-1.55-.25c-2.55 0-4.65 2.1-4.65 4.65s2.1 4.6 4.65 4.6c.55 0 1.05-.1 1.55-.25.1-.05.2-.05.35-.1 0 .1.05.2.05.3a4.55 4.55 0 01-1.45 3.25 4.55 4.55 0 01-3.3 1.3h-.2c-.3-2.35-2.3-4.2-4.75-4.2-1.85 0-3.5 1.05-4.3 2.65a7.054 7.054 0 01-2.7.2z"/></svg>
+                        </div>
+                        <span class="stack-name">scikit-learn</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.922 0H7.078a.644.644 0 00-.558.322L1.058 11.066a.644.644 0 000 .644l5.462 10.744a.644.644 0 00.558.322h9.844a.644.644 0 00.558-.322l5.462-10.744a.644.644 0 000-.644L17.48.322A.644.644 0 0016.922 0zm-1.27 17.147h-7.3V6.853h7.3z"/></svg>
+                        </div>
+                        <span class="stack-name">Pandas</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.315 4.876V6.94a5.256 5.256 0 00-2.906-.873c-2.98 0-5.394 2.47-5.394 5.52s2.415 5.52 5.394 5.52c1.08 0 2.085-.324 2.93-.88v2.073c-.9.374-1.9.58-2.93.58C3.32 18.88 0 15.51 0 11.59S3.32 4.3 7.409 4.3c1.03 0 2.006.206 2.906.576zm3.385-1.274v3.373h3.86v1.77h-3.86v5.907c0 1.346.386 2.142 1.727 2.142.564 0 1.036-.064 1.457-.192v1.79c-.473.2-1.177.311-1.96.311-2.108 0-3.224-1.27-3.224-3.394V8.745H9.4v-1.77h2.3V4.46l2-.858z"/></svg>
+                        </div>
+                        <span class="stack-name">MLflow</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.4c5.302 0 9.6 4.298 9.6 9.6s-4.298 9.6-9.6 9.6S2.4 17.302 2.4 12 6.698 2.4 12 2.4zm0 2.4a7.2 7.2 0 100 14.4 7.2 7.2 0 000-14.4z"/></svg>
+                        </div>
+                        <span class="stack-name">Hugging Face</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infrastructure -->
+            <div class="stack-group">
+                <h3 class="stack-group-label">Infrastructure</h3>
+                <div class="stack-items">
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 01-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 01-.287-.375 6.18 6.18 0 01-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 01-.28.104.488.488 0 01-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 01.224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 011.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 00-.735-.136 6.02 6.02 0 00-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 01-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 01.32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 01.311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 01-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 01-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 01-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 00.415-.758.777.777 0 00-.215-.559c-.144-.151-.415-.287-.806-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 01-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 01.24.2.43.43 0 01.071.263v.375c0 .168-.064.256-.184.256a.83.83 0 01-.303-.096 3.652 3.652 0 00-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.27-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.385.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z"/></svg>
+                        </div>
+                        <span class="stack-name">AWS</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.186m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288z"/></svg>
+                        </div>
+                        <span class="stack-name">Docker</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.204 14.35l.007.01-.999 2.413a5.171 5.171 0 01-2.075-2.597l2.578-.437.004.005a.44.44 0 01.484.606zm-.833-2.129a.44.44 0 00.173-.756l.002-.011L7.585 9.7a5.143 5.143 0 00-.73 3.255l2.514-.725.002-.009zm1.145-1.98a.44.44 0 00.699-.337l.01-.005.15-2.62a5.144 5.144 0 00-3.01 1.442l2.147 1.523.004-.002zm.76 2.75l.723.349.722-.347.18-.78-.5-.623h-.804l-.5.623.179.779zm1.5-3.095a.44.44 0 00.7.336l.008.003 2.134-1.513a5.188 5.188 0 00-2.992-1.442l.148 2.615.002.001zm10.876 5.97l-5.773 7.181a1.6 1.6 0 01-1.248.594H9.261l5.329-7.775h7.063zm-8.627 0l-5.773 7.181a1.6 1.6 0 01-1.249.594H1.6c-.88 0-1.6-.72-1.6-1.6v-.42l4.41-5.755h8.635zm-.061-3.803l-.002-.01 1.063-2.569a.44.44 0 00-.199-.564l-.002-.004 1.988-1.785a5.128 5.128 0 011.152 3.433 5.091 5.091 0 01-.397 1.974l-3.601-.478-.002.003zm5.479-4.867L18.31 8.58a1.6 1.6 0 011.247.593l2.076 2.581-4.329 1.122 1.563-3.903-.058-.044z"/></svg>
+                        </div>
+                        <span class="stack-name">Kubernetes</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.042.004a1.463 1.463 0 00-.503.105L1.202 4.467a1.06 1.06 0 00-.687.981v7.12a1.09 1.09 0 00.016.16l.004.037.016.066.013.04c.008.022.012.044.022.066l.02.04.028.06.026.044.035.055.03.044.02.024c.012.016.024.03.037.044l.04.045.006.006.045.04.006.005.008.006 9.933 8.506a1.49 1.49 0 001.96-.043l9.74-8.397.06-.06.03-.03c.012-.015.021-.03.032-.045l.033-.048.03-.053.025-.044.025-.053.02-.046.019-.053.014-.045.013-.052.01-.047.006-.048.006-.047.003-.048v-7.13c0-.433-.27-.825-.687-1L12.545.11a1.462 1.462 0 00-.503-.104zm.037 1.422a.237.237 0 01.08.017l9.632 3.947a.188.188 0 01.123.175v6.394l-6.812-3.09a3.057 3.057 0 00-2.706.017L5.49 12.08V5.565a.188.188 0 01.123-.175L15.245 1.443a.237.237 0 01.08-.017zM12.1 8.49a1.967 1.967 0 011.7.009l7.542 3.42-4.462 3.86-4.668-4.378a.24.24 0 00-.322 0l-4.767 4.364-4.377-3.741 7.66-3.542a1.964 1.964 0 01.694-.151zm.011 4.168l4.328 4.056-4.263 3.66a.24.24 0 01-.313-.007l-4.18-3.58z"/></svg>
+                        </div>
+                        <span class="stack-name">Terraform</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.568 14.757c-.354.603-.963 1.003-1.635 1.076-.67.073-1.34-.169-1.806-.654-.41-.426-.608-1.004-.54-1.578-.73-.354-1.553-.354-2.282-.004.075.597-.118 1.196-.543 1.63-.475.485-1.147.72-1.817.633-.67-.086-1.272-.497-1.615-1.106l.002-.002c-.36-.644-.383-1.41-.062-2.074-.632-.513-1.42-.768-2.21-.717.04.67-.14 1.334-.512 1.897-.382.578-.952.998-1.608 1.186-.656.19-1.363.138-1.987-.145V14.4c.37.174.782.257 1.195.239.45-.02.887-.15 1.272-.38-.26-.7-.3-1.47-.115-2.195.186-.725.59-1.368 1.148-1.828-.4-.482-.619-1.095-.62-1.727 0-.134.01-.268.03-.4h.002c-1.09-.187-2.07-.75-2.77-1.587.356-.268.756-.476 1.185-.613a4.33 4.33 0 012.476.047c.326-.647.829-1.19 1.454-1.57.626-.38 1.35-.584 2.094-.59.727.006 1.435.2 2.052.564.618.362 1.12.88 1.457 1.5.78-.22 1.61-.188 2.372.091.437.16.838.395 1.188.684-.69.824-1.657 1.388-2.73 1.593.03.19.045.38.045.572-.005.644-.234 1.265-.65 1.748.548.468.94 1.103 1.126 1.812.186.709.16 1.458-.077 2.15.393.227.84.354 1.298.37.415.013.83-.082 1.2-.275v.498c-.62.287-1.325.342-1.99.156-.665-.186-1.244-.598-1.633-1.163z"/></svg>
+                        </div>
+                        <span class="stack-name">GitHub Actions</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Stores -->
+            <div class="stack-group">
+                <h3 class="stack-group-label">Data Stores</h3>
+                <div class="stack-items">
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 2.69 0 6v12c0 3.31 5.373 6 12 6s12-2.69 12-6V6c0-3.31-5.373-6-12-6zm0 2c5.523 0 10 1.79 10 4s-4.477 4-10 4S2 8.21 2 6s4.477-4 10-4zm10 16c0 2.21-4.477 4-10 4S2 20.21 2 18v-2.67c2.142 1.56 6.075 2.67 10 2.67s7.858-1.11 10-2.67V18zm0-6c0 2.21-4.477 4-10 4S2 14.21 2 12V9.33c2.142 1.56 6.075 2.67 10 2.67s7.858-1.11 10-2.67V12z"/></svg>
+                        </div>
+                        <span class="stack-name">PostgreSQL</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 12C0 5.373 5.373 0 12 0s12 5.373 12 12-5.373 12-12 12S0 18.627 0 12zm12.02-6.756c-2.792 0-4.566 1.363-5.323 4.088.532-.68 1.153-1.227 1.862-1.641.71-.413 1.466-.595 2.27-.544.46.03.896.152 1.31.366.412.215.778.505 1.1.87.32.366.58.79.78 1.274.2.482.31.993.336 1.53.05 1.036-.124 2.003-.52 2.9-.395.899-.95 1.686-1.664 2.363-.714.677-1.546 1.218-2.496 1.62-.95.405-1.968.594-3.053.57-1.495-.033-2.8-.45-3.916-1.253C1.59 16.58.727 15.457.177 13.997c-.33-.88-.417-1.834-.262-2.866.156-1.033.526-1.99 1.11-2.874A7.686 7.686 0 013.37 5.706a7.666 7.666 0 013.09-1.565A7.658 7.658 0 019.69 3.9c1.02.053 1.998.287 2.936.703.937.415 1.776.987 2.518 1.716.74.73 1.344 1.58 1.807 2.553.464.97.75 2.01.856 3.12.107 1.11.014 2.22-.277 3.328-.29 1.11-.78 2.113-1.467 3.014a7.836 7.836 0 01-2.482 2.2 7.64 7.64 0 01-3.205 1.08 6.35 6.35 0 01-1.773-.06c-.58-.096-1.13-.29-1.653-.582-.523-.293-.992-.68-1.408-1.164-.416-.483-.754-1.046-1.013-1.687l1.6-.662c.164.48.41.908.736 1.288.325.38.713.693 1.164.94.45.247.944.41 1.48.49a4.5 4.5 0 001.62-.1 5.66 5.66 0 002.31-.97 5.68 5.68 0 001.803-1.83c.457-.726.752-1.523.884-2.39.132-.868.09-1.75-.125-2.647-.216-.897-.592-1.723-1.13-2.478-.536-.754-1.202-1.373-1.996-1.855-.793-.483-1.66-.773-2.6-.87-.94-.096-1.854.044-2.742.42-.888.377-1.676.943-2.365 1.697-.688.755-1.203 1.64-1.543 2.657-.34 1.017-.456 2.08-.347 3.19.11 1.11.43 2.13.96 3.058.532.93 1.24 1.714 2.123 2.354.884.64 1.874 1.086 2.97 1.336 1.098.25 2.22.277 3.368.08 1.148-.198 2.22-.624 3.217-1.277a9.56 9.56 0 002.554-2.4c.72-.94 1.25-1.97 1.59-3.09.34-1.12.48-2.29.42-3.51-.06-1.22-.33-2.39-.81-3.51-.48-1.12-1.14-2.12-1.98-3-.84-.88-1.82-1.59-2.94-2.13-1.12-.54-2.31-.89-3.57-1.05z"/></svg>
+                        </div>
+                        <span class="stack-name">Redis</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5c-6.627 0-12 2.015-12 4.5v12c0 2.485 5.373 4.5 12 4.5s12-2.015 12-4.5V6c0-2.485-5.373-4.5-12-4.5zM4.5 17.385V14.61c1.515.654 3.727 1.14 6.25 1.328v2.77c-2.523-.188-4.735-.674-6.25-1.323zm7.75 1.365V16c2.275-.075 4.406-.46 6-1.09v2.77c-1.594.63-3.725 1.015-6 1.07zM19.5 14.61v2.775c-1.012.438-2.29.788-3.75 1.012v-2.77c1.46-.224 2.738-.574 3.75-1.017zM4.5 11.385V8.61c1.515.654 3.727 1.14 6.25 1.328v2.77c-2.523-.188-4.735-.674-6.25-1.323zm7.75 1.365V10c2.275-.075 4.406-.46 6-1.09v2.77c-1.594.63-3.725 1.015-6 1.07zM19.5 8.61v2.775c-1.012.438-2.29.788-3.75 1.012v-2.77c1.46-.224 2.738-.574 3.75-1.017zM12 7.5c-4.418 0-8-1.119-8-2.5s3.582-2.5 8-2.5 8 1.119 8 2.5-3.582 2.5-8 2.5z"/></svg>
+                        </div>
+                        <span class="stack-name">ClickHouse</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.532 6.137c.057-.283.227-.538.538-.708C6.362 4.79 9.023 4.045 12 4.045s5.638.746 6.93 1.384c.312.17.482.425.539.708.113.567-.255 1.05-.765 1.333-1.245.693-3.906 1.439-6.704 1.439s-5.459-.746-6.704-1.44c-.51-.283-.878-.765-.764-1.332zm15.203 4.022c-.17-.397-.482-.68-.934-.878-1.359-.595-4.022-1.384-6.93-1.384-2.909 0-5.572.79-6.93 1.384-.453.198-.765.482-.935.878-.085.199-.113.397-.113.624v2.285c0 .51.312.992.765 1.246 1.245.693 3.906 1.44 6.704 1.44s5.459-.747 6.704-1.44c.453-.254.765-.736.765-1.246v-2.285c0-.227-.028-.425-.113-.624zm-7.735 8.5c-2.909 0-5.572-.79-6.93-1.384-.453-.198-.765-.482-.935-.878-.085-.198-.113-.397-.113-.624V13.49c0-.51.312-.992.765-1.246 1.245-.693 3.906-1.44 6.704-1.44s5.459.747 6.704 1.44c.453.254.765.736.765 1.246v2.285c0 .227-.028.426-.113.624-.17.396-.482.68-.935.878-1.358.595-4.02 1.384-6.929 1.384z"/></svg>
+                        </div>
+                        <span class="stack-name">Kafka</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.4c5.302 0 9.6 4.298 9.6 9.6s-4.298 9.6-9.6 9.6S2.4 17.302 2.4 12 6.698 2.4 12 2.4zm-2.4 4.8v9.6h4.8V7.2H9.6z"/></svg>
+                        </div>
+                        <span class="stack-name">DynamoDB</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Observability -->
+            <div class="stack-group">
+                <h3 class="stack-group-label">Observability</h3>
+                <div class="stack-items">
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 21.6c-5.302 0-9.6-4.298-9.6-9.6S6.698 2.4 12 2.4s9.6 4.298 9.6 9.6-4.298 9.6-9.6 9.6zm-1.2-4.8h2.4v2.4h-2.4v-2.4zm0-12h2.4v9.6h-2.4V4.8z"/></svg>
+                        </div>
+                        <span class="stack-name">Prometheus</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.16 7.783c0-.601-.156-1.189-.453-1.71a3.403 3.403 0 00-1.235-1.258 3.397 3.397 0 00-2.596-.353 3.398 3.398 0 00-1.218.543V3.398a3.399 3.399 0 00-.999-2.4A3.394 3.394 0 0013.259 0h-.518a3.394 3.394 0 00-2.4.999 3.399 3.399 0 00-.999 2.4v1.607a3.39 3.39 0 00-1.217-.543 3.397 3.397 0 00-2.597.353 3.397 3.397 0 00-1.235 1.258 3.393 3.393 0 00.001 3.419c.306.521.74.953 1.258 1.25l-1.391.803a3.392 3.392 0 00-1.246 4.641c.305.528.74.963 1.258 1.263l1.391.803a3.397 3.397 0 00-1.258 1.25 3.393 3.393 0 00-.001 3.419 3.397 3.397 0 001.235 1.258 3.393 3.393 0 003.431.085l1.607-.928v1.564a3.399 3.399 0 00.999 2.4A3.394 3.394 0 0012.741 24h.518a3.394 3.394 0 002.4-.999 3.399 3.399 0 00.999-2.4v-1.564l1.607.928a3.393 3.393 0 003.431-.085 3.397 3.397 0 001.235-1.258 3.393 3.393 0 00-.001-3.419 3.397 3.397 0 00-1.258-1.25l1.391-.803a3.397 3.397 0 001.246-1.263 3.392 3.392 0 00-1.246-4.641l-1.391-.803a3.397 3.397 0 001.258-1.25c.297-.521.453-1.109.452-1.71z"/></svg>
+                        </div>
+                        <span class="stack-name">Grafana</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L1.5 6v12L12 24l10.5-6V6L12 0zm0 2.25l8.25 4.725v9.45L12 21.15l-8.25-4.725v-9.45L12 2.25zM12 6a6 6 0 100 12 6 6 0 000-12zm0 2.4a3.6 3.6 0 110 7.2 3.6 3.6 0 010-7.2z"/></svg>
+                        </div>
+                        <span class="stack-name">OpenTelemetry</span>
+                    </div>
+                    <div class="stack-item">
+                        <div class="stack-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 21.6c-5.302 0-9.6-4.298-9.6-9.6S6.698 2.4 12 2.4s9.6 4.298 9.6 9.6-4.298 9.6-9.6 9.6zM8.4 8.4h7.2v2.4H8.4V8.4zm0 4.8h7.2v2.4H8.4v-2.4z"/></svg>
+                        </div>
+                        <span class="stack-name">Datadog</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- 7. EXPERIENCE & EXPERTISE -->
+<section id="experience" class="experience">
+    <div class="container">
+        <h2 class="section-title">Experience & Expertise</h2>
+        <p class="section-subtitle">Depth over time.</p>
+        
+        <div class="expertise-list">
+            
+            <div class="expertise-item">
+                <h3 class="expertise-title">Distributed Systems Architecture</h3>
+                <p class="expertise-depth">12+ years</p>
+                <p class="expertise-description">
+                    Built systems handling 10M+ daily active users, 2M+ events/sec, multi-region failover. 
+                    Specialized in consistency models, failure modes, and cross-region replication.
+                </p>
+            </div>
+            
+            <div class="expertise-item">
+                <h3 class="expertise-title">Production Operations & Incident Response</h3>
+                <p class="expertise-depth">10 years</p>
+                <p class="expertise-description">
+                    Managed on-call rotations spanning 100+ services. Led incident response for outages 
+                    affecting millions; MTTR improvements of 80%+.
+                </p>
+            </div>
+            
+            <div class="expertise-item">
+                <h3 class="expertise-title">Database Design & Optimization</h3>
+                <p class="expertise-depth">11 years</p>
+                <p class="expertise-description">
+                    Worked with 8+ database technologies at scale (PostgreSQL, DynamoDB, Cassandra, ClickHouse, Redis). 
+                    Led migrations serving 50M+ records; query optimization reaching 60%+ latency reduction.
+                </p>
+            </div>
+            
+            <div class="expertise-item">
+                <h3 class="expertise-title">System Resilience & Chaos Engineering</h3>
+                <p class="expertise-depth">7 years</p>
+                <p class="expertise-description">
+                    Designed and ran chaos engineering programs. Identified and fixed 20+ critical failure 
+                    modes before customer impact.
+                </p>
+            </div>
+            
+            <div class="expertise-item">
+                <h3 class="expertise-title">Team Mentorship & Development</h3>
+                <p class="expertise-depth">8 years</p>
+                <p class="expertise-description">
+                    Mentored 15+ engineers from mid-level to senior and staff levels. Built growth frameworks 
+                    and technical onboarding programs.
+                </p>
+            </div>
+            
+            <div class="expertise-item">
+                <h3 class="expertise-title">Technical Communication & Documentation</h3>
+                <p class="expertise-depth">10 years</p>
+                <p class="expertise-description">
+                    Written 50+ architecture decision records. Designed technical documentation practices 
+                    adopted across engineering teams.
+                </p>
+            </div>
+            
+            <div class="expertise-item">
+                <h3 class="expertise-title">Cloud Infrastructure & Platform Engineering</h3>
+                <p class="expertise-depth">6 years</p>
+                <p class="expertise-description">
+                    Led infrastructure modernization from on-premises to multi-cloud. Designed internal 
+                    platform abstractions serving 80+ services.
+                </p>
+            </div>
+            
+            <div class="expertise-item">
+                <h3 class="expertise-title">Strategic Engineering Leadership</h3>
+                <p class="expertise-depth">5 years</p>
+                <p class="expertise-description">
+                    Advised on technical direction and hiring for teams up to 25 people. Drove multi-year 
+                    migrations and platform transitions.
+                </p>
+            </div>
+            
+        </div>
+        
+        <!-- Section-Level CTA -->
+        <div class="section-cta">
+            <button class="section-detail-trigger" data-section="experience" aria-label="View detailed version for experience">
+                View detailed version →
+            </button>
+        </div>
+        
+        <!-- Detailed Version (Hidden by Default) -->
+        <div class="section-detailed" id="experience-detailed" hidden>
+            <div class="detailed-container">
+                <button class="detailed-back" data-section="experience" aria-label="Back to summary">
+                    ← Back to summary
+                </button>
+                
+                <div class="detailed-header">
+                    <h2 class="detailed-title">Experience & Expertise</h2>
+                    <p class="detailed-subtitle">Lessons learned from production systems and real-world trade-offs.</p>
+                </div>
+                
+                <div class="detailed-cards-grid">
+                    
+                    <!-- Distributed Systems Architecture -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Distributed Systems Architecture</h3>
+                        <p class="detailed-card-descriptor">12+ years · Pattern recognition from production failures</p>
+                        <ul class="detailed-card-list">
+                            <li>Network partitions require explicit handling — "automatic failover" often fails under real conditions</li>
+                            <li>Strong consistency prevents 6-month debugging cycles that eventual consistency creates</li>
+                            <li>Observability is prerequisite, not enhancement — can't debug what you can't see</li>
+                            <li>Cross-region replication decisions compound; mistakes take years to unwind</li>
+                            <li>Design for failure upfront — lessons paid for elsewhere don't need repeating</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Production Operations & Incident Response -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Production Operations & Incident Response</h3>
+                        <p class="detailed-card-descriptor">10 years · Calm under pressure, effective decision-making</p>
+                        <ul class="detailed-card-list">
+                            <li>Pattern recognition narrows problem space faster than debugging from scratch</li>
+                            <li>Know when to mitigate first, investigate later — not all incidents require root cause before resolution</li>
+                            <li>Communication during chaos keeps stakeholders informed without letting panic drive decisions</li>
+                            <li>Postmortems that prevent recurrence are more valuable than postmortems that document history</li>
+                            <li>80%+ MTTR improvements come from having seen similar problems before</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Database Design & Optimization -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Database Design & Optimization</h3>
+                        <p class="detailed-card-descriptor">11 years · Trade-off navigation across 8+ technologies</p>
+                        <ul class="detailed-card-list">
+                            <li>PostgreSQL: ACID guarantees worth vertical scaling cost when consistency matters</li>
+                            <li>DynamoDB: Horizontal scale requires conflict resolution at application layer</li>
+                            <li>Redis: Sub-millisecond reads require careful cache invalidation and memory management</li>
+                            <li>ClickHouse: Write throughput suffers, but analytics performance on billions of rows justifies it</li>
+                            <li>Polyglot persistence adds operational complexity — only justified by clear performance gains</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- System Resilience & Chaos Engineering -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">System Resilience & Chaos Engineering</h3>
+                        <p class="detailed-card-descriptor">7 years · Proactive failure discovery</p>
+                        <ul class="detailed-card-list">
+                            <li>20+ critical failure modes identified before customer impact through controlled experiments</li>
+                            <li>Resilience testing reveals assumptions baked into architecture that documentation misses</li>
+                            <li>Runbooks built from actual failure scenarios, not theoretical edge cases</li>
+                            <li>Graceful degradation requires explicit design — systems don't degrade gracefully by accident</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Team Mentorship & Development -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Team Mentorship & Development</h3>
+                        <p class="detailed-card-descriptor">8 years · Growing engineers and distributing expertise</p>
+                        <ul class="detailed-card-list">
+                            <li>Solo architecture leads to systems only one person understands — team input required</li>
+                            <li>Pairing junior engineers with incidents spreads operational knowledge faster than documentation</li>
+                            <li>Hiring for potential and growing into senior roles outperforms only hiring senior</li>
+                            <li>ADRs and runbooks enable team autonomy — decisions shouldn't require a single person</li>
+                            <li>15+ engineers mentored from mid-level to senior and staff levels</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Technical Communication & Documentation -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Technical Communication & Documentation</h3>
+                        <p class="detailed-card-descriptor">10 years · Clarity that enables autonomy</p>
+                        <ul class="detailed-card-list">
+                            <li>50+ architecture decision records capturing context, trade-offs, and rationale</li>
+                            <li>Documentation practices adopted across engineering teams reduce coordination overhead</li>
+                            <li>Good documentation enables autonomous decision-making at scale</li>
+                            <li>Technical writing that explains "why" prevents repeated debates on settled decisions</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Cloud Infrastructure & Platform Engineering -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Cloud Infrastructure & Platform Engineering</h3>
+                        <p class="detailed-card-descriptor">6 years · Abstractions that scale with the organization</p>
+                        <ul class="detailed-card-list">
+                            <li>Led infrastructure modernization from on-premises to multi-cloud environments</li>
+                            <li>Internal platform abstractions serving 80+ services reduce cognitive load for product teams</li>
+                            <li>Platform success measured by developer velocity, not infrastructure metrics</li>
+                            <li>Multi-cloud adds operational complexity — only justified by clear vendor risk mitigation</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Strategic Engineering Leadership -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Strategic Engineering Leadership</h3>
+                        <p class="detailed-card-descriptor">5 years · Technical direction and organizational alignment</p>
+                        <ul class="detailed-card-list">
+                            <li>Technical direction and hiring decisions for teams up to 25 engineers</li>
+                            <li>Multi-year migrations require organizational buy-in, not just technical planning</li>
+                            <li>Platform transitions succeed when aligned with business timelines, not technical ideals</li>
+                            <li>Strategic influence comes from earned trust, not organizational authority</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. ABOUT -->
+<section id="about" class="about">
+    <div class="container">
+        <h2 class="section-title">About</h2>
+        <p class="section-subtitle">Perspective shaped by a decade of building systems and teams.</p>
+        
+        <div class="about-cards-grid">
+            
+            <div class="about-card">
+                <h3 class="about-card-title">Engineering Philosophy</h3>
+                <p class="about-card-text">Good engineering is about clarity, not cleverness. Straightforward solutions that everyone understands outlast elegant ones that only a few can explain.</p>
+            </div>
+            
+            <div class="about-card">
+                <h3 class="about-card-title">Focus Area</h3>
+                <p class="about-card-text">Drawn to high-stakes problems: systems that matter when they fail, teams navigating hard decisions, and engineering cultures in transition.</p>
+            </div>
+            
+            <div class="about-card">
+                <h3 class="about-card-title">Work Style</h3>
+                <p class="about-card-text">Shifted from "build features faster" to "build systems that stay standing and teams that stay sane." Prevention over reaction.</p>
+            </div>
+            
+            <div class="about-card">
+                <h3 class="about-card-title">Sustainable Practice</h3>
+                <p class="about-card-text">Advocate for reasonable on-call, blameless postmortems, psychological safety, and time for growth. How we work matters as much as what we build.</p>
+            </div>
+            
+        </div>
+        
+        <!-- Values Grid -->
+        <div class="about-values-section">
+            <h3 class="about-values-heading">What Matters in Work</h3>
+            <div class="about-values-grid">
+                
+                <div class="about-value-card">
+                    <h4 class="about-value-title">Clarity over cleverness</h4>
+                    <p class="about-value-text">Prefer solutions everyone understands to elegant ones requiring explanation.</p>
+                </div>
+                
+                <div class="about-value-card">
+                    <h4 class="about-value-title">Long-term thinking</h4>
+                    <p class="about-value-text">Optimize for 3–5 years, not the next sprint.</p>
+                </div>
+                
+                <div class="about-value-card">
+                    <h4 class="about-value-title">Psychological safety</h4>
+                    <p class="about-value-text">Teams that use fear as motivation are teams to avoid.</p>
+                </div>
+                
+                <div class="about-value-card">
+                    <h4 class="about-value-title">Growth and mentorship</h4>
+                    <p class="about-value-text">Interested in roles that involve helping others grow, not just execution.</p>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Section-Level CTA -->
+        <div class="section-cta">
+            <button class="section-detail-trigger" data-section="about" aria-label="View detailed version for about">
+                View detailed version →
+            </button>
+        </div>
+        
+        <!-- Detailed Version (Hidden by Default) -->
+        <div class="section-detailed" id="about-detailed" hidden>
+            <div class="detailed-container">
+                <button class="detailed-back" data-section="about" aria-label="Back to summary">
+                    ← Back to summary
+                </button>
+                
+                <div class="detailed-header">
+                    <h2 class="detailed-title">About</h2>
+                    <p class="detailed-subtitle">Principles, decision-making frameworks, and what drives the work.</p>
+                </div>
+                
+                <div class="detailed-cards-grid">
+                    
+                    <!-- What Good Engineering Means -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">What Good Engineering Means</h3>
+                        <p class="detailed-card-descriptor">Defining success beyond shipping</p>
+                        <ul class="detailed-card-list">
+                            <li>Systems that outlast their creators — best work is maintained by people who never met the author</li>
+                            <li>Decisions that age well — good architecture doesn't require rewrites every 2 years</li>
+                            <li>Operational clarity — 3am pages should come with clear action paths</li>
+                            <li>Team empowerment — success means the team doesn't need a single person to make decisions</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Technical Decision Framework -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Technical Decision Framework</h3>
+                        <p class="detailed-card-descriptor">Trade-offs over absolutes</p>
+                        <ul class="detailed-card-list">
+                            <li>Define constraints first: budget, timeline, team skills, scale requirements</li>
+                            <li>Identify trade-offs explicitly — every choice gives up something</li>
+                            <li>Document assumptions — when they break, revisit the decision</li>
+                            <li>Prefer reversible decisions — minimize cost of being wrong</li>
+                            <li>Assess blast radius — what's the impact if the decision is wrong?</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Team Contribution -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Team Contribution</h3>
+                        <p class="detailed-card-descriptor">How collaboration happens in practice</p>
+                        <ul class="detailed-card-list">
+                            <li>Raise hard questions early — "what if X breaks?" in design, not production</li>
+                            <li>Document decisions — ADRs help future engineers understand past choices</li>
+                            <li>Mentor deliberately — pairing on incidents, code reviews as teaching</li>
+                            <li>Own outcomes — find and fix design gaps before customer impact</li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Ideal Environment -->
+                    <div class="detailed-card">
+                        <h3 class="detailed-card-title">Ideal Environment</h3>
+                        <p class="detailed-card-descriptor">Where depth and ownership matter</p>
+                        <ul class="detailed-card-list">
+                            <li>Technical depth valued — senior engineers have room for architectural decisions</li>
+                            <li>Production ownership — build it, run it, learn from it</li>
+                            <li>Long-term investment — willingness to invest in foundations, not just features</li>
+                            <li>Collaborative culture — best idea wins, regardless of source</li>
+                        </ul>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 9. FINAL CTA -->
+<section id="contact" class="final-cta">
+    <div class="container">
+        <h2>Let's Talk</h2>
+        <p>
+            I'm always interested in conversations about hard technical problems, team building, 
+            and how to do sustainable engineering. If you think there's a fit, let's talk.
+        </p>
+        
+        <div class="contact-methods">
+            <a href="mailto:your.email@example.com" class="contact-link">
+                Email
+            </a>
+            <a href="https://linkedin.com/in/yourprofile" class="contact-link" target="_blank">
+                LinkedIn
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2026. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+<!-- Case Study Drawer Overlay -->
+<div class="drawer-overlay" id="caseStudyOverlay" aria-hidden="true">
+    <div class="drawer-backdrop"></div>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <header class="drawer-header">
+            <h2 class="drawer-title" id="drawerTitle">Case Study</h2>
+            <button class="drawer-close" aria-label="Close case study">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </header>
+        <div class="drawer-content" id="drawerContent">
+            <!-- Content injected dynamically -->
+        </div>
+        <footer class="drawer-footer">
+            <button class="drawer-back">← Back to case studies</button>
+        </footer>
+    </aside>
+</div>
+
+<!-- Case Study Content Templates (hidden) -->
+<template id="case-study-churn">
+    <article class="case-study-full">
+        <section class="cs-section cs-overview">
+            <h3>Overview</h3>
+            <p>A subscription-based B2B platform was experiencing 22% annual customer churn with limited ability to intervene before cancellation. By developing a survival analysis model that combines behavioral, transactional, and support signals, at-risk accounts are now flagged 60+ days in advance—resulting in a 28% reduction in voluntary churn within six months.</p>
+        </section>
+        
+        <section class="cs-section cs-problem">
+            <h3>Problem Context</h3>
+            <p>The existing churn detection relied on lagging indicators: customers were flagged only after submitting cancellation requests or failing to renew. By that point, retention efforts had minimal impact.</p>
+            <p>The business needed earlier visibility into at-risk accounts to enable proactive outreach, personalized incentives, and product interventions—before customer intent crystallized.</p>
+        </section>
+        
+        <section class="cs-section cs-data">
+            <h3>Data & Constraints</h3>
+            <ul>
+                <li><strong>Sources:</strong> Product usage logs, billing records, support ticket history, contract metadata</li>
+                <li><strong>Scale:</strong> 150K+ active accounts, 18 months of historical data</li>
+                <li><strong>Constraints:</strong> Sparse usage data for smaller accounts; class imbalance (~8% churn rate); varying contract lengths requiring time-aware modeling</li>
+            </ul>
+        </section>
+        
+        <section class="cs-section cs-approach">
+            <h3>Approach</h3>
+            <p>Chose survival analysis over binary classification to model time-to-churn, accounting for censored data and varying observation windows. Key decisions:</p>
+            <ul>
+                <li>Engineered rolling engagement features (7/30/90-day windows) capturing usage decay patterns</li>
+                <li>Incorporated support sentiment signals derived from ticket text</li>
+                <li>Balanced precision/recall toward higher recall to avoid missing at-risk accounts, accepting some false positives for the retention team to triage</li>
+            </ul>
+        </section>
+        
+        <section class="cs-section cs-results">
+            <h3>Validation & Results</h3>
+            <div class="cs-metrics">
+                <div class="cs-metric">
+                    <span class="cs-metric-value">28%</span>
+                    <span class="cs-metric-label">Reduction in voluntary churn</span>
+                </div>
+                <div class="cs-metric">
+                    <span class="cs-metric-value">60+ days</span>
+                    <span class="cs-metric-label">Early warning lead time</span>
+                </div>
+                <div class="cs-metric">
+                    <span class="cs-metric-value">74%</span>
+                    <span class="cs-metric-label">Precision at top decile</span>
+                </div>
+            </div>
+            <p>Validated through a 90-day holdout test comparing flagged accounts against a control group. Retention team confirmed actionability of predictions.</p>
+        </section>
+        
+        <section class="cs-section cs-production">
+            <h3>Production & Adoption</h3>
+            <p>Model runs weekly via scheduled batch inference, pushing risk scores to the CRM. Customer success managers receive prioritized worklists with recommended intervention types.</p>
+            <p>Drift monitoring tracks feature distributions monthly; model is retrained quarterly with fresh churn labels.</p>
+        </section>
+        
+        <section class="cs-section cs-learnings">
+            <h3>Learnings</h3>
+            <ul>
+                <li>Survival models outperformed binary classifiers by 12% in early detection because they respect the temporal structure of churn</li>
+                <li>Support ticket sentiment was the highest-signal feature—more predictive than raw usage metrics</li>
+                <li>Close collaboration with Customer Success during development ensured the output format matched their workflow, accelerating adoption</li>
+            </ul>
+        </section>
+    </article>
+</template>
+
+<template id="case-study-inventory">
+    <article class="case-study-full">
+        <section class="cs-section cs-overview">
+            <h3>Overview</h3>
+            <p>A national retailer was losing millions annually to regional stockouts and overstocks caused by static, rule-based inventory allocation. By developing a demand-aware allocation engine using hierarchical forecasting and constraint optimization, fill rates improved by 19% while reducing dead stock by $2.1M—now deployed across 12 distribution centers.</p>
+        </section>
+        
+        <section class="cs-section cs-problem">
+            <h3>Problem Context</h3>
+            <p>Inventory was allocated using fixed percentages based on historical store volume, ignoring local demand patterns, seasonality, and promotional calendars. This created chronic imbalances: high-velocity SKUs stocked out in some regions while sitting idle in others.</p>
+            <p>The supply chain team lacked tooling to simulate allocation scenarios or respond dynamically to demand signals.</p>
+        </section>
+        
+        <section class="cs-section cs-data">
+            <h3>Data & Constraints</h3>
+            <ul>
+                <li><strong>Sources:</strong> POS transaction data, warehouse inventory levels, promotional calendars, supplier lead times</li>
+                <li><strong>Scale:</strong> 8,000+ SKUs, 12 distribution centers, 400+ retail locations</li>
+                <li><strong>Constraints:</strong> Forecasts needed at store-SKU-week granularity; hard constraints on warehouse capacity and transportation costs; required integration with legacy ERP system</li>
+            </ul>
+        </section>
+        
+        <section class="cs-section cs-approach">
+            <h3>Approach</h3>
+            <p>Built a two-stage system: hierarchical demand forecasting followed by constrained allocation optimization.</p>
+            <ul>
+                <li>Hierarchical forecasting reconciled national, regional, and store-level predictions to reduce noise at granular levels</li>
+                <li>Optimization layer balanced fill rate targets against inventory holding costs and transport constraints</li>
+                <li>Scenario simulation mode allowed planners to test promotional lifts before committing allocations</li>
+            </ul>
+        </section>
+        
+        <section class="cs-section cs-results">
+            <h3>Validation & Results</h3>
+            <div class="cs-metrics">
+                <div class="cs-metric">
+                    <span class="cs-metric-value">19%</span>
+                    <span class="cs-metric-label">Improvement in fill rate</span>
+                </div>
+                <div class="cs-metric">
+                    <span class="cs-metric-value">$2.1M</span>
+                    <span class="cs-metric-label">Reduction in dead stock</span>
+                </div>
+                <div class="cs-metric">
+                    <span class="cs-metric-value">12</span>
+                    <span class="cs-metric-label">Distribution centers live</span>
+                </div>
+            </div>
+            <p>Piloted in 3 regions for 8 weeks, then rolled out nationally after demonstrating consistent lift against control stores using legacy allocation.</p>
+        </section>
+        
+        <section class="cs-section cs-production">
+            <h3>Production & Adoption</h3>
+            <p>Forecasts refresh daily; allocation recommendations push to the ERP each morning for planner review. Planners can override recommendations with justification tracking.</p>
+            <p>Monitoring dashboards track forecast accuracy (MAPE) and allocation adherence. Quarterly model refresh incorporates new SKUs and demand pattern shifts.</p>
+        </section>
+        
+        <section class="cs-section cs-learnings">
+            <h3>Learnings</h3>
+            <ul>
+                <li>Hierarchical reconciliation reduced forecast error at store-SKU level by 23% compared to bottom-up-only approaches</li>
+                <li>Planner trust required explainable outputs—showing why allocation shifted, not just what changed</li>
+                <li>Integration with existing ERP was the longest phase; early involvement of IT stakeholders would have accelerated deployment by weeks</li>
+            </ul>
+        </section>
+    </article>
+</template>
+
+<template id="case-study-compliance">
+    <article class="case-study-full">
+        <section class="cs-section cs-overview">
+            <h3>Overview</h3>
+            <p>A financial services firm’s compliance team was spending 400+ analyst hours monthly on manual document review, creating bottlenecks and risk exposure. By building a classification and extraction pipeline with human-in-the-loop validation, review time dropped 65% while maintaining 97% routing accuracy—freeing analysts for higher-value regulatory interpretation.</p>
+        </section>
+        
+        <section class="cs-section cs-problem">
+            <h3>Problem Context</h3>
+            <p>Regulatory filings arrived in varied formats (PDFs, scanned images, structured forms) and required routing to specialized review teams based on content type. Analysts manually triaged documents, extracted key fields, and flagged exceptions—a slow, error-prone process.</p>
+            <p>Delays in review created compliance risk; analyst fatigue led to inconsistent quality.</p>
+        </section>
+        
+        <section class="cs-section cs-data">
+            <h3>Data & Constraints</h3>
+            <ul>
+                <li><strong>Sources:</strong> 18 months of labeled document archives, 14 document categories, manually annotated key fields</li>
+                <li><strong>Scale:</strong> 3,000+ documents monthly, 50–200 pages each</li>
+                <li><strong>Constraints:</strong> High-stakes domain requiring near-zero critical misrouting; OCR quality varied significantly on scanned documents; audit trail requirements for all automated decisions</li>
+            </ul>
+        </section>
+        
+        <section class="cs-section cs-approach">
+            <h3>Approach</h3>
+            <p>Designed a pipeline with classification, extraction, and human-in-the-loop stages:</p>
+            <ul>
+                <li>Document classifier trained on text and layout features to route filings to appropriate review queues</li>
+                <li>Entity extraction module surfaces key clauses, dates, and parties for analyst review</li>
+                <li>Low-confidence predictions automatically escalate to human review; feedback loops retrain the model monthly</li>
+                <li>Full audit logging captures model version, confidence scores, and analyst overrides</li>
+            </ul>
+        </section>
+        
+        <section class="cs-section cs-results">
+            <h3>Validation & Results</h3>
+            <div class="cs-metrics">
+                <div class="cs-metric">
+                    <span class="cs-metric-value">65%</span>
+                    <span class="cs-metric-label">Reduction in review time</span>
+                </div>
+                <div class="cs-metric">
+                    <span class="cs-metric-value">97%</span>
+                    <span class="cs-metric-label">Routing accuracy</span>
+                </div>
+                <div class="cs-metric">
+                    <span class="cs-metric-value">0</span>
+                    <span class="cs-metric-label">Critical misroutes in 6 months</span>
+                </div>
+            </div>
+            <p>Validated through parallel processing: 500 documents reviewed by both pipeline and analysts. Discrepancies analyzed to tune confidence thresholds before production cutover.</p>
+        </section>
+        
+        <section class="cs-section cs-production">
+            <h3>Production & Adoption</h3>
+            <p>Pipeline processes incoming documents in near-real-time, pushing classified filings and extracted fields to the case management system. Analysts review pre-populated forms rather than raw documents.</p>
+            <p>Monthly retraining incorporates analyst corrections; quarterly audits verify classification drift. Escalation thresholds adjust based on observed error rates.</p>
+        </section>
+        
+        <section class="cs-section cs-learnings">
+            <h3>Learnings</h3>
+            <ul>
+                <li>Human-in-the-loop wasn’t a fallback—it was essential for regulatory defensibility and analyst trust</li>
+                <li>Layout-aware features (section headers, table positions) improved classification accuracy by 8% over text-only models</li>
+                <li>Audit trail requirements shaped architecture early; retrofitting compliance logging would have been significantly more expensive</li>
+            </ul>
+        </section>
+    </article>
+</template>
+
+</body>
+</html>

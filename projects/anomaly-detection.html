@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Log Anomaly Detection - Technical Deep-Dive</title>
+    <link rel="stylesheet" href="../styles_enterprise.css">
+</head>
+<body>
+    <!-- ====== NAVIGATION ====== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index_enterprise.html" class="logo">← Back to Portfolio</a>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="toggle-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ====== HEADER ====== -->
+    <section class="project-header-section">
+        <div class="container">
+            <h1 class="page-title">Real-time Log Anomaly Detection</h1>
+            <p class="page-subtitle">Unsupervised ML pipeline for detecting production incidents before users notice</p>
+            <div class="project-meta-info">
+                <span class="meta-badge">Production</span>
+                <span class="meta-badge">12 months live</span>
+                <span class="meta-badge">500GB logs/day</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== EXECUTIVE SUMMARY ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Executive Summary</h2>
+            <div class="summary-box">
+                <p>
+                    Built an unsupervised anomaly detection system using ensemble methods (isolation forests + autoencoders) 
+                    to detect production issues in real-time across 50+ microservices. Processes 500GB of logs daily with 90% 
+                    detection accuracy and 2% false positive rate, reducing MTTR from 30+ minutes to 45 seconds.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== PROBLEM ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">The Problem</h2>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>Manual Monitoring</h3>
+                    <p class="stat">30+ min</p>
+                    <p>Time to detect critical issues manually</p>
+                </div>
+                
+                <div class="problem-card">
+                    <h3>Alert Fatigue</h3>
+                    <p class="stat">20%</p>
+                    <p>False positive rate with rule-based alerts</p>
+                </div>
+                
+                <div class="problem-card">
+                    <h3>Blind Spots</h3>
+                    <p class="stat">50+</p>
+                    <p>Microservices, hundreds of log patterns to monitor</p>
+                </div>
+                
+                <div class="problem-card">
+                    <h3>Log Volume</h3>
+                    <p class="stat">500GB</p>
+                    <p>Daily logs across all services</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Why This Matters</h3>
+            <p>
+                Slow incident detection compounds damage. A 30-minute detection delay on a critical issue costs 
+                $50K+ in lost transactions. We had no visibility into errors that occurred in low-traffic services. 
+                Rule-based alerting couldn't scale—every new service required manual dashboard setup and tuning thresholds.
+            </p>
+        </div>
+    </section>
+
+    <!-- ====== SOLUTION ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Solution: Ensemble Anomaly Detection</h2>
+
+            <h3 class="subsection-title">Architecture Overview</h3>
+            <div class="architecture-box">
+                <pre><code>Logs (Kafka) → Parsing → Feature Engineering
+                                    ↓
+                    ┌───────────────────────────────┐
+                    │  Anomaly Detection Ensemble   │
+                    │  ├─ Isolation Forest          │
+                    │  ├─ Autoencoders (PyTorch)    │
+                    │  └─ Statistical Baselines     │
+                    └───────────────┬───────────────┘
+                                    ↓
+                        Consensus Voting (Majority)
+                                    ↓
+                    ┌───────────────────────────────┐
+                    │  Alert Generation & Ranking   │
+                    │  ├─ Severity scoring          │
+                    │  ├─ Grouping by root cause    │
+                    │  └─ PagerDuty integration     │
+                    └───────────────────────────────┘</code></pre>
+            </div>
+
+            <h3 class="subsection-title">Feature Engineering</h3>
+            <p>
+                Raw logs (unstructured text) are converted into numerical features:
+            </p>
+            <ul class="tech-list">
+                <li><strong>Error rate:</strong> errors / total logs in 5-minute window</li>
+                <li><strong>Latency:</strong> p50, p95, p99 response times</li>
+                <li><strong>Exception frequency:</strong> count of specific exception types (parsed from logs)</li>
+                <li><strong>Traffic volume:</strong> total requests in window (detects traffic spikes)</li>
+                <li><strong>Service health:</strong> cross-service dependency checks</li>
+                <li><strong>Temporal features:</strong> hour of day, day of week (captures seasonal patterns)</li>
+            </ul>
+
+            <h3 class="subsection-title">Component 1: Isolation Forest</h3>
+            <div class="component-section">
+                <h4>Why Isolation Forest?</h4>
+                <p>
+                    Isolation Forests are excellent for high-dimensional anomaly detection (we have 40+ features). 
+                    They don't assume data distribution, making them robust to log patterns we haven't seen before.
+                </p>
+                <h4>How it works</h4>
+                <p>
+                    Algorithm randomly selects features and values, creating decision trees. 
+                    Anomalies are isolated in fewer steps (fewer splits) than normal points. 
+                    Takes abnormally low/high values in any feature dimension.
+                </p>
+                <h4>Performance</h4>
+                <ul class="decision-list">
+                    <li>Detects 85% of issues (good but not sufficient alone)</li>
+                    <li>False positive rate: 5%</li>
+                    <li>Inference: &lt;1ms per window</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Component 2: Autoencoder</h3>
+            <div class="component-section">
+                <h4>Architecture</h4>
+                <p>
+                    2-layer autoencoder (40 → 8 → 40). Trained on 6 months of clean logs (no incidents). 
+                    Learns "normal" log patterns. Reconstruction error > threshold = anomaly.
+                </p>
+                <h4>Why both Isolation Forest AND Autoencoder?</h4>
+                <p>
+                    Discovered that single method misses ~15% of issues:
+                </p>
+                <ul class="decision-list">
+                    <li>Isolation Forest misses subtle, coordinated anomalies (e.g., slight increase in latency + slight error rate rise)</li>
+                    <li>Autoencoder misses extreme outliers (if reconstruction loss is unbounded)</li>
+                </ul>
+                <p>
+                    <strong>Ensemble solution:</strong> Alert if EITHER method flags it. Reduces miss rate to 2% (false negatives).
+                </p>
+                <h4>Training</h4>
+                <ul class="decision-list">
+                    <li>Retrain monthly on recent clean logs</li>
+                    <li>Use validation set from 2 weeks of data to tune threshold</li>
+                    <li>Monitor reconstruction loss drift; alert if model becomes stale</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Component 3: Alert Ranking & Grouping</h3>
+            <p>
+                Raw anomaly flags are noisy. Two post-processing steps improve signal:
+            </p>
+            <div class="component-section">
+                <h4>Severity Scoring</h4>
+                <p>
+                    Anomalies are ranked by impact: error rate spike > latency spike > low-traffic service issues.
+                    High-traffic services get priority (impact affects more users).
+                </p>
+                <h4>Root Cause Grouping</h4>
+                <p>
+                    Multiple services may fail due to same root cause (e.g., database connection pool exhaustion). 
+                    Clustering similar anomalies reduces alert noise. Ops team gets one alert instead of 10.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== INFRASTRUCTURE ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Infrastructure & Data Pipeline</h2>
+
+            <h3 class="subsection-title">Real-time Pipeline</h3>
+            <ul class="tech-list">
+                <li><strong>Log Ingestion:</strong> All services send logs to Kafka (500GB/day)</li>
+                <li><strong>Stream Processing:</strong> Spark Streaming aggregates logs into 5-minute windows</li>
+                <li><strong>Feature Computation:</strong> Custom pipeline extracts 40+ features per window</li>
+                <li><strong>Model Inference:</strong> Isolation Forest + Autoencoder run in parallel on each window</li>
+                <li><strong>Alerting:</strong> Anomalies sent to Elasticsearch + PagerDuty</li>
+            </ul>
+
+            <h3 class="subsection-title">Storage & Versioning</h3>
+            <ul class="tech-list">
+                <li><strong>Raw Logs:</strong> S3 (cold storage, 30-day retention)</li>
+                <li><strong>Features:</strong> Elasticsearch (fast queries for debugging)</li>
+                <li><strong>Model Checkpoints:</strong> S3 versioned (easy rollback if model breaks)</li>
+                <li><strong>Metadata:</strong> PostgreSQL (alerts, incidents, feedback)</li>
+            </ul>
+
+            <h3 class="subsection-title">Monitoring Model Health</h3>
+            <p>
+                Models drift over time. Monitor:
+            </p>
+            <ul class="decision-list">
+                <li><strong>Reconstruction Loss Distribution:</strong> Plot histogram over time. If mean increases 20%, model is stale.</li>
+                <li><strong>Feature Drift:</strong> Track mean/std of each feature. Alert if any feature drifts significantly.</li>
+                <li><strong>False Positive Rate:</strong> Measure weekly. If exceeds 5%, humans start ignoring alerts (alert fatigue).</li>
+                <li><strong>Miss Rate:</strong> Manually label subset of logs. Measure F1 score weekly.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ====== RESULTS ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Results</h2>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>Detection Accuracy</h3>
+                    <p class="result-stat">90%</p>
+                    <p>Correctly identifies actual incidents</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>False Positive Rate</h3>
+                    <p class="result-stat">2%</p>
+                    <p>Maintains ops team trust in alerts</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Detection Latency</h3>
+                    <p class="result-stat">45 sec</p>
+                    <p>vs 30+ min manual detection</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Incidents Prevented</h3>
+                    <p class="result-stat">12</p>
+                    <p>Critical incidents caught last quarter before user impact</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Operational Impact</h3>
+            <ul class="tech-list">
+                <li><strong>Alert Load:</strong> Reduced from 500+ per day to 125 per day (75% reduction)</li>
+                <li><strong>On-call Burden:</strong> Reduced false alarms = less fatigue, better on-call experience</li>
+                <li><strong>Business Impact:</strong> Prevented ~$600K in potential losses from undetected outages</li>
+                <li><strong>MTTR:</strong> Mean time to resolution dropped from 35 min to 8 min (includes investigation time)</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ====== ENGINEERING DECISIONS ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Key Engineering Decisions</h2>
+
+            <div class="decision-block">
+                <h3>Decision 1: 5-minute vs 1-minute windows</h3>
+                <p>
+                    <strong>Tradeoff:</strong> More frequent windows = faster detection but noisier alerts
+                </p>
+                <p>
+                    <strong>What we chose:</strong> 5-minute windows with 2-minute sliding overlap
+                </p>
+                <p>
+                    <strong>Why:</strong> 45-second detection latency is acceptable (only 50-second window lag before anomaly is detected). 
+                    Shorter windows increased false positives (random noise in low-traffic services). 
+                    Longer windows were too slow.
+                </p>
+            </div>
+
+            <div class="decision-block">
+                <h3>Decision 2: Streaming vs batch processing</h3>
+                <p>
+                    <strong>Considered:</strong> Batch (process once per hour) vs real-time streaming
+                </p>
+                <p>
+                    <strong>What we chose:</strong> Streaming (Apache Spark, 5-minute latency)
+                </p>
+                <p>
+                    <strong>Why:</strong> Hourly batch is unacceptable—miss 59 minutes of incidents on average. 
+                    Streaming added complexity but operational cost worth it.
+                </p>
+            </div>
+
+            <div class="decision-block">
+                <h3>Decision 3: Unsupervised vs supervised</h3>
+                <p>
+                    <strong>Considered:</strong> Train supervised classifier (anomaly/normal) using labeled incident data
+                </p>
+                <p>
+                    <strong>What we chose:</strong> Unsupervised ensemble
+                </p>
+                <p>
+                    <strong>Why:</strong> Supervised approach requires thousands of labeled examples. Incidents are rare—hard to get good data. 
+                    Unsupervised learns "normal" behavior, robust to new incident types we haven't seen before.
+                </p>
+            </div>
+
+            <div class="decision-block">
+                <h3>Decision 4: Human feedback loop</h3>
+                <p>
+                    <strong>Implemented:</strong> Ops team flags false positives/false negatives with one-click buttons
+                </p>
+                <p>
+                    <strong>Use feedback to:</strong> Retrain models monthly with human labels. Bootstrap supervised classifier 
+                    for future versions.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FUTURE ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Future Improvements</h2>
+            <ul class="future-list">
+                <li><strong>Causal inference:</strong> When anomaly detected, automatically identify root cause (which service/component). Currently requires manual investigation.</li>
+                <li><strong>Cross-service correlation:</strong> Detect when failures propagate across services. Current model treats each service independently.</li>
+                <li><strong>Predictive anomalies:</strong> Forecast issues before they occur (e.g., predict CPU spike in 10 minutes). Could enable proactive scaling.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Satya. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <style>
+        /* Page-specific styles */
+        .project-header-section {
+            padding: var(--sp-3xl) var(--sp-lg);
+            background-color: var(--bg-2);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-title {
+            font-size: clamp(32px, 5vw, 48px);
+            margin-bottom: var(--sp-md);
+            font-weight: 800;
+        }
+
+        .page-subtitle {
+            font-size: var(--font-size-xl);
+            color: var(--text-2);
+            margin-bottom: var(--sp-lg);
+        }
+
+        .project-meta-info {
+            display: flex;
+            gap: var(--sp-md);
+            flex-wrap: wrap;
+        }
+
+        .meta-badge {
+            display: inline-block;
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            padding: var(--sp-sm) var(--sp-md);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            color: var(--text-2);
+        }
+
+        .detail-section {
+            padding: var(--sp-3xl) var(--sp-lg);
+            background-color: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-box {
+            background-color: var(--accent-light);
+            border-left: 4px solid var(--accent-primary);
+            padding: var(--sp-lg);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-lg);
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--sp-lg);
+            margin: var(--sp-2xl) 0;
+        }
+
+        .problem-card {
+            background-color: var(--bg-2);
+            padding: var(--sp-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .problem-card h3 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--sp-md);
+            color: var(--text);
+        }
+
+        .stat {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin: var(--sp-md) 0;
+        }
+
+        .problem-card p {
+            font-size: var(--font-size-base);
+            color: var(--text-2);
+        }
+
+        .subsection-title {
+            font-size: var(--font-size-xl);
+            margin-top: var(--sp-2xl);
+            margin-bottom: var(--sp-lg);
+            font-weight: 700;
+        }
+
+        .architecture-box {
+            background-color: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--sp-lg);
+            overflow-x: auto;
+            margin: var(--sp-lg) 0;
+        }
+
+        .architecture-box code {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: var(--font-size-sm);
+            color: var(--text-2);
+            line-height: 1.5;
+        }
+
+        .component-section {
+            background-color: var(--bg-2);
+            padding: var(--sp-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            margin: var(--sp-lg) 0;
+        }
+
+        .component-section h4 {
+            color: var(--accent-primary);
+            margin-bottom: var(--sp-md);
+            font-size: var(--font-size-lg);
+        }
+
+        .component-section p {
+            margin-bottom: var(--sp-md);
+            line-height: 1.7;
+        }
+
+        .tech-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-md);
+            margin: var(--sp-lg) 0;
+        }
+
+        .tech-list li {
+            color: var(--text-2);
+            padding-left: var(--sp-md);
+            position: relative;
+        }
+
+        .tech-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--sp-lg);
+            margin: var(--sp-2xl) 0;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--sp-lg);
+            text-align: center;
+        }
+
+        .result-card h3 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--sp-md);
+            color: var(--text);
+        }
+
+        .result-stat {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin: var(--sp-md) 0;
+        }
+
+        .decision-block {
+            background-color: var(--bg-2);
+            padding: var(--sp-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            margin: var(--sp-lg) 0;
+        }
+
+        .decision-block h3 {
+            font-size: var(--font-size-lg);
+            color: var(--text);
+            margin-bottom: var(--sp-lg);
+        }
+
+        .decision-block p {
+            margin-bottom: var(--sp-md);
+            color: var(--text-2);
+        }
+
+        .decision-list {
+            list-style: none;
+            padding: 0 0 0 var(--sp-md);
+            margin: var(--sp-md) 0;
+        }
+
+        .decision-list li {
+            color: var(--text-2);
+            margin-bottom: var(--sp-sm);
+            position: relative;
+            padding-left: var(--sp-md);
+        }
+
+        .decision-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+        }
+
+        .future-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-lg);
+            margin: var(--sp-lg) 0;
+        }
+
+        .future-list li {
+            background-color: var(--bg-2);
+            padding: var(--sp-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            color: var(--text-2);
+            line-height: 1.7;
+        }
+
+        .future-list strong {
+            color: var(--text);
+        }
+    </style>
+
+    <script src="../script_enterprise.js"></script>
+</body>
+</html>

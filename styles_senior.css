@@ -1,0 +1,1811 @@
+/* =====================================================
+   SENIOR ENGINEER PORTFOLIO
+   Calm, Professional, Trustworthy Design
+   ===================================================== */
+
+:root {
+    /* ===== BASE COLOR TOKENS (Light Mode - Default) ===== */
+    /* Background - Premium off-white, not pure white */
+    --bg-primary: #FAFBFC;      /* Main background - soft cool gray */
+    --bg-secondary: #F3F4F7;    /* Secondary surface - slightly warmer */
+    --bg-elevated: #FFFFFF;     /* Elevated surface (cards) - pristine white for depth */
+    
+    /* Text - Strong contrast with clear hierarchy */
+    --text-primary: #0B1419;    /* Primary text - deep charcoal (strong contrast) */
+    --text-secondary: #52636E;  /* Secondary text - muted blue-gray */
+    --text-muted: #8B95A5;      /* Muted text - lighter gray-blue */
+    
+    /* Accent - Slightly stronger in light mode */
+    --accent-primary: #D946EF;  /* Magenta (actions, CTAs) - more vibrant */
+    --accent-support: #7C3AED;  /* Purple (data, systems) - strong support color */
+    
+    /* Borders - Subtle but visible */
+    --border-subtle: #DDE3EC;   /* Subtle dividers - cool gray */
+    
+    /* ===== SURFACE ELEVATION (Card Depth System) ===== */
+    /* Cards feel elevated through white background + shadows */
+    
+    /* ===== SEMANTIC COLORS (Meaningful, Not Decorative) ===== */
+    /* Neutral state: default containers */
+    --state-neutral: var(--bg-secondary);
+    
+    /* Informational/Data state: strong purple accent, low opacity */
+    --state-data: rgba(124, 58, 237, 0.08);       /* 8% opacity for large areas */
+    --state-data-strong: rgba(124, 58, 237, 0.14); /* 14% opacity for accents (stronger in light) */
+    
+    /* Action/Emphasis state: magenta accent */
+    --state-action: var(--accent-primary);
+    
+    /* ===== GRADIENT SYSTEM (Light Mode - Soft Pastel) ===== */
+    /* Main page background gradient - soft pastel colors covering full page */
+    --page-gradient: linear-gradient(
+        180deg,
+        #fff1f8 0%,
+        #f3f0ff 50%,
+        #ffffff 100%
+    );
+    
+    /* Section gradients - soft transitions creating visual separation */
+    --gradient-warm: linear-gradient(180deg, rgba(217, 70, 239, 0.04) 0%, transparent 100%);
+    --gradient-accent: linear-gradient(180deg, rgba(124, 58, 237, 0.05) 0%, transparent 100%);
+    --gradient-elevated: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(250, 251, 252, 0.8) 100%);
+    
+    /* ===== GLASSMORPHISM SYSTEM (Light Mode - Subtle Glass with Depth) ===== */
+    
+    /* Glass Surface - Crisp white with subtle shadow elevation */
+    --glass-bg: rgba(255, 255, 255, 0.95);      /* Nearly opaque white glass */
+    
+    /* Glass Border - Soft divider using neutral gray */
+    --glass-border: 1px solid rgba(157, 165, 180, 0.3);
+    
+    /* Gloss Highlight - Subtle light reflection */
+    --gloss-reflection: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.9) 0%,
+        rgba(255, 255, 255, 0.4) 15%,
+        rgba(255, 255, 255, 0) 50%
+    );
+    
+    /* Shadow Layers - Elevation through depth, not darkness */
+    --glass-shadow-sm: 0 2px 8px rgba(11, 20, 25, 0.08),
+                       0 4px 16px rgba(11, 20, 25, 0.06);
+    --glass-shadow-lg: 0 4px 16px rgba(11, 20, 25, 0.10),
+                       0 12px 32px rgba(11, 20, 25, 0.08);
+    --glass-shadow-hover: 0 8px 24px rgba(11, 20, 25, 0.12),
+                          0 16px 48px rgba(11, 20, 25, 0.10);
+    
+    /* Backdrop Filter - Subtle blur for depth */
+    --glass-blur: blur(8px) saturate(1.1);
+    
+    /* ===== AMBIENT BACKGROUND GLOW SYSTEM (Light Mode - Soft Lighting) ===== */
+    /* Very subtle colored light sources in the background */
+    --glow-blush: radial-gradient(ellipse 800px 600px at 5% 20%, rgba(217, 70, 239, 0.06) 0%, transparent 70%);
+    --glow-blue: radial-gradient(ellipse 900px 700px at 95% 60%, rgba(124, 58, 237, 0.06) 0%, transparent 70%);
+    --glow-violet: radial-gradient(ellipse 700px 500px at 8% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 70%);
+    
+    /* Card light spill - cool purple and warm magenta */
+    --card-glow-cool: radial-gradient(circle at center, rgba(124, 58, 237, 0.08) 0%, rgba(124, 58, 237, 0.02) 40%, transparent 70%);
+    --card-glow-subtle: radial-gradient(circle at center, rgba(217, 70, 239, 0.06) 0%, transparent 60%);
+    
+    /* ===== SECTION BLENDING GRADIENTS (Light Mode) ===== */
+    /* Soft transitions between sections */
+    
+    /* Hero to next section: purple glow fades down subtly */
+    --blend-hero-fade: linear-gradient(
+        180deg,
+        rgba(124, 58, 237, 0.08) 0%,
+        rgba(124, 58, 237, 0.04) 50%,
+        transparent 100%
+    );
+    
+    /* ===== TYPOGRAPHY ===== */
+    --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    
+    /* ===== SPACING ===== */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+    --spacing-3xl: 64px;
+    --spacing-4xl: 96px;
+    
+    /* ===== TRANSITIONS ===== */
+    --transition: 200ms ease-in-out;
+}
+
+/* ===== DARK MODE COLOR TOKENS ===== */
+body.dark-mode {
+    /* Background */
+    --bg-primary: #0b1020;      /* Page background */
+    --bg-secondary: #12172a;    /* Secondary surface */
+    --bg-elevated: #1a1f35;     /* Elevated surface (containers) */
+    
+    /* Text */
+    --text-primary: #e5e7eb;    /* Primary text (high contrast) */
+    --text-secondary: #9aa3b2;  /* Secondary text */
+    --text-muted: #6b7280;      /* Muted text */
+    
+    /* Accent */
+    --accent-primary: #818cf8;  /* Indigo (actions, CTAs) */
+    --accent-warm-dark: #f472b6; /* Warm pink for accents */
+    --accent-support: #7dd3c7;  /* Soft Teal (data, systems) */
+    
+    /* Borders */
+    --border-subtle: #1f2847;   /* Subtle dividers */
+    
+    /* Semantic colors for dark mode */
+    --state-data: rgba(129, 140, 248, 0.20);      /* 20% opacity indigo for large areas */
+    --state-data-strong: rgba(129, 140, 248, 0.30); /* 30% opacity for accents */
+    
+    /* ===== PAGE GRADIENT (Dark Mode) - Single Continuous Layer ===== */
+    /* Deep navy with subtle warm undertone for premium feel */
+    --page-gradient: linear-gradient(
+        180deg,
+        #0b1020 0%,
+        #0f131f 20%,
+        #12172a 50%,
+        #15182f 80%,
+        #131a2f 100%
+    );
+    
+    /* ===== GRADIENT SYSTEM (Dark Mode - Ambient Light Effects) ===== */
+    /* Hero section ambient glow */
+    --dark-hero-glow: radial-gradient(
+        600px 300px at 50% 0%,
+        rgba(129, 140, 248, 0.18),
+        transparent 70%
+    );
+    
+    /* Warm fade for depth and warmth */
+    --dark-warm-fade: linear-gradient(
+        180deg,
+        rgba(244, 114, 182, 0.08),
+        transparent
+    );
+    
+    /* Section accent gradients - indigo to warm pink */
+    --dark-accent-bar: linear-gradient(90deg, 
+        rgba(129, 140, 248, 0.5) 0%, 
+        rgba(244, 114, 182, 0.3) 100%
+    );
+    
+    /* ===== GLASSMORPHISM SYSTEM (Dark Mode - Frosted Glass with Gloss) ===== */
+    
+    /* Glass Surface - Semi-transparent dark with cool blue tint */
+    --glass-bg: rgba(18, 23, 42, 0.5);          /* Dark glass - 50% opaque */
+    
+    /* Glass Border - Subtle indigo tint */
+    --glass-border: 1px solid rgba(129, 140, 248, 0.25);
+    
+    /* Gloss Highlight - Teal-tinted light reflection */
+    --gloss-reflection: linear-gradient(135deg, 
+        rgba(129, 140, 248, 0.4) 0%,
+        rgba(244, 114, 182, 0.2) 15%,
+        rgba(255, 255, 255, 0) 50%
+    );
+    
+    /* Shadow Layers - Dark mode has stronger shadows */
+    --glass-shadow-sm: 0 8px 32px rgba(0, 0, 0, 0.5),
+                       inset 0 1px 0px rgba(129, 140, 248, 0.15);
+    --glass-shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.6),
+                       inset 0 1px 0px rgba(129, 140, 248, 0.15);
+    --glass-shadow-hover: 0 32px 80px rgba(0, 0, 0, 0.7),
+                          inset 0 1px 0px rgba(129, 140, 248, 0.2);
+    
+    /* Backdrop Filter - More pronounced on dark */
+    --glass-blur: blur(10px) saturate(0.8);
+    
+    /* ===== AMBIENT BACKGROUND GLOW SYSTEM (Dark Mode) ===== */
+    /* Large, soft radial gradients in side margins */
+    --glow-blush: radial-gradient(ellipse 800px 600px at 5% 20%, rgba(244, 114, 182, 0.10) 0%, transparent 70%);
+    --glow-blue: radial-gradient(ellipse 900px 700px at 95% 60%, rgba(129, 140, 248, 0.12) 0%, transparent 70%);
+    --glow-violet: radial-gradient(ellipse 700px 500px at 8% 80%, rgba(167, 139, 250, 0.09) 0%, transparent 70%);
+    
+    /* Card light spill - cooler indigo and warm tones */
+    --card-glow-cool: radial-gradient(circle at center, rgba(129, 140, 248, 0.12) 0%, rgba(129, 140, 248, 0.04) 40%, transparent 70%);
+    --card-glow-subtle: radial-gradient(circle at center, rgba(244, 114, 182, 0.08) 0%, transparent 60%);
+    
+    /* ===== SECTION BLENDING GRADIENTS (Dark Mode) ===== */
+    /* Soft diffusion blends - indigo and warm pink merge like atmospheric light */
+    
+    /* Hero to next section: indigo glow fades down */
+    --blend-hero-fade: linear-gradient(
+        180deg,
+        rgba(129, 140, 248, 0.14) 0%,
+        rgba(129, 140, 248, 0.08) 50%,
+        transparent 100%
+    );
+    
+    /* Warm section fade: pink/indigo blend */
+    --blend-warm-fade: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(244, 114, 182, 0.10) 40%,
+        rgba(129, 140, 248, 0.08) 100%
+    );
+    
+    /* Warm section emerge: pink rising from below */
+    --blend-warm-emerge: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(244, 114, 182, 0.08) 50%,
+        rgba(244, 114, 182, 0.12) 100%
+    );
+    
+    /* Cool section fade: indigo emerging from below */
+    --blend-cool-emerge: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(129, 140, 248, 0.10) 50%,
+        rgba(129, 140, 248, 0.14) 100%
+    );
+    
+    /* Warm dissolve: pink fading out upward */
+    --blend-warm-dissolve: linear-gradient(
+        180deg,
+        rgba(244, 114, 182, 0.10) 0%,
+        rgba(244, 114, 182, 0.05) 50%,
+        transparent 100%
+    );
+}
+
+/* Light Mode - Ambient Glow Overrides */
+:root {
+    /* ===== AMBIENT BACKGROUND GLOW SYSTEM (Light Mode) ===== */
+    /* Large, soft radial gradients in side margins - very subtle */
+    --glow-blush: radial-gradient(ellipse 800px 600px at 5% 20%, rgba(236, 72, 153, 0.06) 0%, transparent 70%);
+    --glow-blue: radial-gradient(ellipse 900px 700px at 95% 60%, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+    --glow-violet: radial-gradient(ellipse 700px 500px at 8% 80%, rgba(167, 139, 250, 0.04) 0%, transparent 70%);
+    
+    /* Card light spill - warm tones for light mode */
+    --card-glow-cool: radial-gradient(circle at center, rgba(99, 102, 241, 0.10) 0%, rgba(99, 102, 241, 0.03) 40%, transparent 70%);
+    --card-glow-subtle: radial-gradient(circle at center, rgba(236, 72, 153, 0.06) 0%, transparent 60%);
+    
+    /* ===== SECTION BLENDING GRADIENTS (Light Mode) ===== */
+    /* Soft diffusion blends between sections - colors merge like light */
+    
+    /* Hero to next section: warm pink fades down */
+    --blend-hero-fade: linear-gradient(
+        180deg,
+        rgba(236, 72, 153, 0.12) 0%,
+        rgba(236, 72, 153, 0.06) 50%,
+        transparent 100%
+    );
+    
+    /* Warm section fade: pink/indigo blend */
+    --blend-warm-fade: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(236, 72, 153, 0.08) 40%,
+        rgba(99, 102, 241, 0.06) 100%
+    );
+    
+    /* Warm section emerge: pink rising from below */
+    --blend-warm-emerge: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(236, 72, 153, 0.08) 50%,
+        rgba(236, 72, 153, 0.12) 100%
+    );
+    
+    /* Cool section fade: indigo emerging from below */
+    --blend-cool-emerge: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(99, 102, 241, 0.08) 50%,
+        rgba(99, 102, 241, 0.12) 100%
+    );
+    
+    /* Warm dissolve: pink fading out upward */
+    --blend-warm-dissolve: linear-gradient(
+        180deg,
+        rgba(236, 72, 153, 0.08) 0%,
+        rgba(236, 72, 153, 0.04) 50%,
+        transparent 100%
+    );
+}
+
+/* =====================================================
+   RESET & GLOBAL STYLES
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--page-gradient);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    color: var(--text-primary);
+    line-height: 1.6;
+    font-size: 16px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Ambient Background Glow Layer - Fixed, Global, Soft */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: -1;
+    
+    /* Layered soft radial gradients for architectural feel */
+    background: 
+        var(--glow-blush),
+        var(--glow-blue),
+        var(--glow-violet);
+    background-attachment: fixed;
+}
+
+a {
+    color: var(--accent-support);
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+a:hover {
+    color: var(--accent-primary);
+}
+
+/* =====================================================
+   CONTAINER & LAYOUT
+   ===================================================== */
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+section {
+    padding: var(--spacing-4xl) 0;
+    position: relative;
+    background: transparent;
+}
+
+/* Sections float above the continuous page gradient - no section-specific backgrounds */
+
+/* ===== SPECIFIC SECTION BLENDING ===== */
+/* Sections blend where they touch using gradient overlays */
+/* Each section contributes a fade: bottom for dissolve, top for emerge */
+
+/* Hero section blends down into capabilities with pink warm tone */
+/* (already has .hero::after defined above) */
+
+/* Capabilities section: warm color emerges from hero, warm dissolves down to next */
+#capabilities {
+    position: relative;
+}
+
+#capabilities::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--blend-warm-emerge);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Problem-solving/Approach section: cool color emerges, warm dissolves */
+.problem-solving {
+    position: relative;
+}
+
+.problem-solving::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--blend-cool-emerge);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.problem-solving::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--blend-warm-dissolve);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Projects section: cool color emerges, warm/cool blend dissolves */
+#projects {
+    position: relative;
+}
+
+#projects::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--blend-cool-emerge);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Note: Projects already has pseudo-elements for gloss, so we'll use :not() or accept the override */
+
+/* Skills section: warm emerging, warm dissolving */
+.skills {
+    position: relative;
+}
+
+.skills::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--blend-warm-emerge);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.skills::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--blend-warm-dissolve);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* About section: warm emerging, warm dissolving */
+#about {
+    position: relative;
+}
+
+#about::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--blend-warm-emerge);
+    pointer-events: none;
+    z-index: 2;
+}
+
+#about::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--blend-warm-dissolve);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* =====================================================
+   NAVIGATION
+   ===================================================== */
+
+.navbar {
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.95);
+}
+
+body.dark-mode .navbar {
+    background-color: rgba(14, 17, 23, 0.95);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.nav-brand {
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: var(--spacing-xl);
+}
+
+.nav-menu a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: color var(--transition);
+}
+
+.nav-menu a:hover {
+    color: var(--accent-primary);
+}
+
+/* ===== THEME TOGGLE BUTTON ===== */
+.theme-toggle {
+    background: none;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+}
+
+.theme-toggle:hover {
+    background-color: var(--bg-secondary);
+    border-color: var(--accent-primary);
+}
+
+@media (max-width: 768px) {
+    .nav-menu {
+        gap: var(--spacing-lg);
+        font-size: 14px;
+    }
+}
+
+/* =====================================================
+   HERO SECTION
+   ===================================================== */
+
+.hero {
+    padding: var(--spacing-4xl) 0;
+    text-align: center;
+    background: transparent;
+    position: relative;
+}
+
+/* Hero section blend overlay - fades into next section */
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--blend-hero-fade);
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Dark mode: hero inherits page gradient (no additional backgrounds) */
+body.dark-mode .hero {
+    background: transparent;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--bg-elevated) 0%, var(--bg-secondary) 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: var(--spacing-3xl);
+}
+
+.hero-headline {
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-md);
+    letter-spacing: -1px;
+}
+
+.hero-subheadline {
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.4;
+}
+
+.hero-description {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-2xl);
+    line-height: 1.8;
+}
+
+.hero-ctas {
+    display: flex;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cta-primary,
+.cta-secondary {
+    display: inline-block;
+    padding: 12px 32px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all var(--transition);
+    border: none;
+    cursor: pointer;
+}
+
+.cta-primary {
+    background-color: var(--accent-primary);
+    color: var(--bg-primary);
+}
+
+.cta-primary:hover {
+    background-color: var(--accent-primary);
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.cta-secondary {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+}
+
+.cta-secondary:hover {
+    background-color: var(--bg-secondary);
+    border-color: var(--accent-support);
+}
+
+/* =====================================================
+   SECTION TITLES
+   ===================================================== */
+
+/* =====================================================
+   SECTION TITLES (Color-Coded SaaS Style)
+   ===================================================== */
+
+.section-title {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    letter-spacing: -0.5px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+/* Left accent dot for section titles (semantic color) */
+.section-title::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-support);
+    flex-shrink: 0;
+}
+
+/* Dark mode: horizontal accent bar under section titles */
+body.dark-mode .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -12px;
+    left: 0;
+    width: 120px;
+    height: 3px;
+    background: var(--dark-accent-bar);
+    border-radius: 2px;
+}
+
+/* Semantic color override for action-focused sections */
+#reliability .section-title::before {
+    background-color: var(--accent-primary);
+}
+
+#about .section-title::before {
+    background-color: var(--accent-primary);
+}
+
+#contact .section-title::before {
+    background-color: var(--accent-primary);
+}
+
+.section-subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-3xl);
+    margin-top: var(--spacing-lg);
+    max-width: 600px;
+}
+
+/* =====================================================
+   CAPABILITIES SECTION (SaaS Large Container Pattern)
+   ===================================================== */
+
+.capabilities {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 12px;
+    padding: var(--spacing-3xl);
+    box-shadow: var(--glass-shadow-sm),
+                0 32px 64px var(--card-glow-subtle);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* No ::before here - blending overlay uses #capabilities::before */
+/* Gloss reflection is on individual .capability-card elements */
+
+.capabilities-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+}
+
+.capability-card {
+    padding: var(--spacing-xl);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 8px;
+    line-height: 1.8;
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--glass-shadow-sm),
+                0 20px 40px var(--card-glow-cool);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Light mode: enhanced depth through shadows */
+.capability-card {
+    box-shadow: 0 2px 8px rgba(11, 20, 25, 0.08),
+                0 4px 16px rgba(11, 20, 25, 0.06),
+                inset 0 1px 0px rgba(255, 255, 255, 0.6);
+}
+
+.capability-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gloss-reflection);
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.capability-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(124, 58, 237, 0.4);
+    box-shadow: 0 8px 24px rgba(11, 20, 25, 0.12),
+                0 16px 48px rgba(11, 20, 25, 0.10),
+                inset 0 1px 0px rgba(255, 255, 255, 0.7);
+}
+
+/* Dark mode: subtle top-edge glow for cards */
+body.dark-mode .capability-card {
+    border-top: 2px solid rgba(129, 140, 248, 0.25);
+    box-shadow: var(--glass-shadow-sm),
+                0 -4px 16px rgba(129, 140, 248, 0.08),
+                0 20px 40px var(--card-glow-cool);
+}
+
+body.dark-mode .capability-card:hover {
+    border-top-color: rgba(129, 140, 248, 0.4);
+    box-shadow: var(--glass-shadow-hover),
+                0 -6px 24px rgba(129, 140, 248, 0.12),
+                0 28px 60px var(--card-glow-cool);
+}
+
+.capability-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+}
+
+.capability-scope {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.capability-examples {
+    margin-bottom: var(--spacing-lg);
+}
+
+.capability-examples ul {
+    list-style-position: inside;
+    color: var(--text-secondary);
+    margin-top: var(--spacing-sm);
+}
+
+.capability-examples li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.capability-tech {
+    font-size: 14px;
+    color: var(--color-text-tertiary);
+}
+
+@media (min-width: 769px) {
+    .capabilities-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =====================================================
+   APPROACH SECTION (HOW I THINK - SaaS Container Pattern)
+   ===================================================== */
+
+.approach {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 12px;
+    padding: var(--spacing-3xl);
+    box-shadow: var(--glass-shadow-sm),
+                0 32px 64px var(--card-glow-subtle);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* No ::before here - gloss reflection is on individual .principle elements */
+
+.principles {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+}
+
+.principle {
+    padding: var(--spacing-xl);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-support);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--glass-shadow-sm),
+                0 18px 35px var(--card-glow-subtle);
+    position: relative;
+    overflow: hidden;
+}
+
+.principle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gloss-reflection);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.principle:hover {
+    border-left-color: var(--accent-primary);
+    transform: translateY(-6px);
+    box-shadow: var(--glass-shadow-hover),
+                0 26px 50px var(--card-glow-subtle);
+}
+
+/* Dark mode: indigo left border with subtle glow */
+body.dark-mode .principle {
+    border-left-color: rgba(129, 140, 248, 0.4);
+}
+
+body.dark-mode .principle:hover {
+    border-left-color: rgba(129, 140, 248, 0.6);
+}
+
+.principle-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.principle-text {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.8;
+}
+
+.principle-example {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+@media (min-width: 769px) {
+    .principles {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =====================================================
+   RELIABILITY SECTION (WHY WORK WITH ME - SaaS Container)
+   ===================================================== */
+
+.reliability {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-top: 3px solid var(--accent-primary);
+    border-radius: 12px;
+    padding: var(--spacing-3xl);
+    box-shadow: var(--glass-shadow-sm),
+                0 32px 64px var(--card-glow-cool);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.reliability::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gloss-reflection);
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.reliability-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+}
+
+.reliability-card {
+    padding: var(--spacing-xl);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 8px;
+    border-top: 4px solid var(--accent-primary);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--glass-shadow-sm),
+                0 20px 40px var(--card-glow-cool);
+    position: relative;
+    overflow: hidden;
+}
+
+.reliability-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gloss-reflection);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.reliability-card:hover {
+    border-top-color: var(--accent-primary);
+    transform: translateY(-6px);
+    box-shadow: var(--glass-shadow-hover),
+                0 28px 60px var(--card-glow-cool);
+}
+
+/* Dark mode: warm pink top-edge with subtle glow */
+body.dark-mode .reliability-card {
+    border-top-color: rgba(244, 114, 182, 0.35);
+    box-shadow: var(--glass-shadow-sm),
+                0 -4px 16px rgba(244, 114, 182, 0.10),
+                0 20px 40px var(--card-glow-cool);
+}
+
+body.dark-mode .reliability-card:hover {
+    border-top-color: rgba(244, 114, 182, 0.50);
+    box-shadow: var(--glass-shadow-hover),
+                0 -6px 24px rgba(244, 114, 182, 0.15),
+                0 28px 60px var(--card-glow-cool);
+}
+
+.reliability-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.reliability-text {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.8;
+}
+
+.reliability-anchor {
+    font-size: 14px;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+@media (min-width: 769px) {
+    .reliability-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =====================================================
+   ARCHITECTURE SECTION (SaaS Documentation Pattern)
+   ===================================================== */
+
+.architecture {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 12px;
+    padding: var(--spacing-3xl);
+    box-shadow: var(--glass-shadow-sm),
+                0 32px 64px var(--card-glow-subtle);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.architecture::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gloss-reflection);
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.architecture-content {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 8px;
+    padding: var(--spacing-2xl);
+    box-shadow: var(--glass-shadow-sm);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.architecture-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gloss-reflection);
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.architecture-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-2xl);
+    color: var(--text-primary);
+}
+
+.architecture-diagram {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+    overflow-x: auto;
+}
+
+.diagram-layer {
+    margin-bottom: var(--spacing-xl);
+}
+
+.diagram-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: var(--spacing-sm);
+    opacity: 0.7;
+}
+
+.diagram-box {
+    background-color: var(--bg-secondary);
+    border: 2px solid var(--accent-support);
+    border-radius: 6px;
+    padding: var(--spacing-lg);
+    font-size: 14px;
+    text-align: center;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.diagram-box.multiple {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.diagram-box.multiple div {
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    padding: var(--spacing-md);
+    border-radius: 4px;
+    color: var(--text-secondary);
+}
+
+.diagram-arrow {
+    text-align: center;
+    color: var(--text-muted);
+    margin: var(--spacing-sm) 0;
+    font-size: 20px;
+    opacity: 0.5;
+}
+
+.architecture-explanation {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border-radius: 6px;
+    padding: var(--spacing-xl);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow-sm);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.architecture-explanation::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gloss-reflection);
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.architecture-explanation h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+}
+
+.architecture-explanation p,
+.architecture-explanation ul {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-lg);
+}
+
+.architecture-explanation ul {
+    margin-left: var(--spacing-lg);
+}
+
+.architecture-explanation li {
+    margin-bottom: var(--spacing-md);
+}
+
+/* =====================================================
+   PROJECTS SECTION (Large Container Pattern)
+   ===================================================== */
+
+.projects {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 12px;
+    padding: var(--spacing-3xl);
+    box-shadow: var(--glass-shadow-sm),
+                0 32px 64px var(--card-glow-cool);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* No ::before here - blending overlay uses #projects::before */
+/* Gloss reflection is on individual .project-card elements */
+
+.projects-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+}
+
+.project-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 8px;
+    padding: var(--spacing-xl);
+    line-height: 1.8;
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    border-top: 4px solid var(--accent-support);
+    box-shadow: var(--glass-shadow-sm),
+                0 20px 40px var(--card-glow-cool);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Light mode: enhanced depth and border color */
+.project-card {
+    border-top-color: #7C3AED;
+    box-shadow: 0 2px 8px rgba(11, 20, 25, 0.08),
+                0 4px 16px rgba(11, 20, 25, 0.06),
+                inset 0 1px 0px rgba(255, 255, 255, 0.6);
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gloss-reflection);
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.project-card:hover {
+    border-top-color: #D946EF;
+    transform: translateY(-6px);
+    box-shadow: 0 8px 24px rgba(11, 20, 25, 0.12),
+                0 16px 48px rgba(11, 20, 25, 0.10),
+                inset 0 1px 0px rgba(255, 255, 255, 0.7);
+}
+
+/* Dark mode: indigo top-edge with subtle glow */
+body.dark-mode .project-card {
+    border-top-color: rgba(129, 140, 248, 0.35);
+    box-shadow: var(--glass-shadow-sm),
+                0 -4px 16px rgba(129, 140, 248, 0.08),
+                0 20px 40px var(--card-glow-cool);
+}
+
+body.dark-mode .project-card:hover {
+    border-top-color: rgba(129, 140, 248, 0.50);
+    box-shadow: var(--glass-shadow-hover),
+                0 -6px 24px rgba(129, 140, 248, 0.12),
+                0 28px 60px var(--card-glow-cool);
+}
+
+.project-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-xl);
+    color: var(--text-primary);
+}
+
+.project-section {
+    margin-bottom: var(--spacing-xl);
+}
+
+.project-section h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: var(--spacing-md);
+}
+
+.project-section p {
+    color: var(--text-secondary);
+}
+
+/* =====================================================
+   EXPERIENCE SECTION (Large Container)
+   ===================================================== */
+
+.experience {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 12px;
+    padding: var(--spacing-3xl);
+    box-shadow: var(--glass-shadow-sm),
+                0 32px 64px var(--card-glow-subtle);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.experience::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gloss-reflection);
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.expertise-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl);
+}
+
+.expertise-item {
+    padding: var(--spacing-lg);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 8px;
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 3px solid var(--accent-support);
+    box-shadow: var(--glass-shadow-sm),
+                0 16px 32px var(--card-glow-subtle);
+    position: relative;
+    overflow: hidden;
+}
+
+.expertise-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--gloss-reflection);
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.expertise-item:hover {
+    border-left-color: var(--accent-primary);
+    transform: translateY(-6px);
+    box-shadow: var(--glass-shadow-hover),
+                0 24px 48px var(--card-glow-subtle);
+}
+
+/* Dark mode: indigo left border with subtle glow */
+body.dark-mode .expertise-item {
+    border-left-color: rgba(129, 140, 248, 0.35);
+}
+
+body.dark-mode .expertise-item:hover {
+    border-left-color: rgba(129, 140, 248, 0.55);
+}
+
+.expertise-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.expertise-depth {
+    font-size: 13px;
+    color: var(--accent-support);
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+}
+
+.expertise-description {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media (min-width: 769px) {
+    .expertise-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =====================================================
+   ABOUT SECTION (Large Container)
+   ===================================================== */
+
+.about {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    border-radius: 12px;
+    padding: var(--spacing-3xl);
+    box-shadow: var(--glass-shadow-sm),
+                0 32px 64px var(--card-glow-subtle);
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* No ::before here - blending overlay uses #about::before */
+
+.about-content {
+    max-width: 800px;
+}
+
+.about-content p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xl);
+    line-height: 1.8;
+}
+
+.about-values {
+    margin-top: var(--spacing-2xl);
+    padding: var(--spacing-xl);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-primary);
+}
+
+.about-values h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-lg);
+    color: var(--text-primary);
+}
+
+.value {
+    margin-bottom: var(--spacing-lg);
+}
+
+.value h4 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.value p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* =====================================================
+   FINAL CTA SECTION (Action-Focused Elevation)
+   ===================================================== */
+
+.final-cta {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-elevated) 100%);
+    border: 2px solid var(--accent-primary);
+    border-radius: 12px;
+    padding: var(--spacing-3xl);
+    text-align: center;
+    position: relative;
+}
+
+/* Blending overlay: warm color emerging from About section */
+.final-cta::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background: var(--blend-warm-emerge);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Dark mode: enhanced warmth glow for CTA */
+body.dark-mode .final-cta {
+    background: 
+        linear-gradient(135deg, 
+            rgba(244, 114, 182, 0.12) 0%, 
+            rgba(129, 140, 248, 0.08) 100%),
+        linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-elevated) 100%);
+    background-blend-mode: screen;
+}
+
+.final-cta h2 {
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: var(--spacing-lg);
+    color: var(--accent-primary);
+}
+
+.final-cta p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto var(--spacing-2xl);
+    line-height: 1.8;
+}
+
+.contact-methods {
+    display: flex;
+    gap: var(--spacing-lg);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.contact-link {
+    display: inline-block;
+    padding: 12px 32px;
+    background-color: var(--accent-primary);
+    color: white;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all var(--transition);
+    text-decoration: none;
+}
+
+.contact-link:hover {
+    background-color: var(--accent-primary);
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-subtle);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+}
+
+.footer p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* =====================================================
+   SKILLS & TOOLS SECTION
+   ===================================================== */
+
+.skills {
+    background-color: var(--bg-primary);
+    padding: var(--spacing-4xl) 0;
+}
+
+.skills .section-title {
+    margin-bottom: var(--spacing-md);
+}
+
+.skills .section-subtitle {
+    margin-bottom: var(--spacing-3xl);
+}
+
+/* Skills Grid Container */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-2xl);
+    margin-bottom: var(--spacing-3xl);
+}
+
+/* Skill Category Card */
+.skill-category {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: var(--spacing-lg);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(11, 20, 25, 0.06),
+                0 4px 12px rgba(11, 20, 25, 0.04);
+}
+
+.skill-category:hover {
+    background-color: rgba(124, 58, 237, 0.06);
+    border-color: var(--accent-support);
+    box-shadow: 0 8px 24px rgba(11, 20, 25, 0.12),
+                0 12px 32px rgba(124, 58, 237, 0.10);
+    transform: translateY(-3px);
+}
+
+/* Dark mode enhancements */
+body.dark-mode .skill-category {
+    background-color: var(--bg-elevated);
+    box-shadow: var(--glass-shadow-sm),
+                0 8px 20px rgba(124, 58, 237, 0.05);
+}
+
+body.dark-mode .skill-category:hover {
+    background-color: rgba(124, 58, 237, 0.12);
+    box-shadow: var(--glass-shadow-lg),
+                0 12px 32px rgba(124, 58, 237, 0.10);
+}
+
+.skill-category h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Skill List */
+.skill-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Individual Skill Badge */
+.skill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+    cursor: default;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+/* Light mode: enhanced hover with new purple accent */
+.skill-badge:hover {
+    background-color: rgba(124, 58, 237, 0.10);
+    border-color: #7C3AED;
+    color: var(--text-primary);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+    transform: scale(1.05);
+}
+
+/* Dark mode: maintain existing styles */
+body.dark-mode .skill-badge:hover {
+    background-color: var(--state-data-strong);
+    border-color: var(--accent-support);
+    box-shadow: 0 0 12px rgba(124, 58, 237, 0.3);
+}
+
+/* Learning Badge Style */
+.skill-badge.learning {
+    background-color: transparent;
+    border: 1.5px solid var(--accent-support);
+    color: var(--text-secondary);
+    opacity: 0.85;
+}
+
+.skill-badge.learning:hover {
+    background-color: rgba(124, 58, 237, 0.08);
+    color: var(--text-primary);
+    opacity: 1;
+}
+
+/* Accent dot before skill */
+.skill-badge::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background-color: var(--accent-support);
+    border-radius: 50%;
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
+
+.skill-badge:hover::before {
+    opacity: 1;
+}
+
+.skill-badge.learning::before {
+    background-color: var(--accent-support);
+}
+
+/* Tagline at Bottom */
+.section-tagline {
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: var(--spacing-3xl);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--border-subtle);
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+   ===================================================== */
+
+@media (max-width: 768px) {
+    .hero-headline {
+        font-size: 32px;
+    }
+    
+    .hero-subheadline {
+        font-size: 18px;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+    
+    .container {
+        padding: 0 var(--spacing-md);
+    }
+    
+    section {
+        padding: var(--spacing-3xl) 0;
+    }
+    
+    .cta-primary,
+    .cta-secondary {
+        padding: 10px 24px;
+        font-size: 14px;
+    }
+    
+    .hero-ctas {
+        gap: var(--spacing-md);
+    }
+    
+    .skills-container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .skill-category {
+        padding: var(--spacing-md);
+    }
+    
+    .skill-category h3 {
+        font-size: 1rem;
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .skill-list {
+        gap: 8px;
+    }
+    
+    .skill-badge {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+}

@@ -1,0 +1,90 @@
+<svg viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Dark background -->
+  <rect width="1000" height="600" fill="#0f1419"/>
+  
+  <!-- Grid lines for reference (subtle) -->
+  <defs>
+    <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#1a1f2e" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="1000" height="600" fill="url(#grid)" opacity="0.1"/>
+  
+  <!-- Connection lines (thin, high contrast) -->
+  <g stroke="#4a9eff" stroke-width="1.5" fill="none">
+    <!-- Client → API Gateway -->
+    <line x1="150" y1="80" x2="150" y2="140"/>
+    
+    <!-- API Gateway → Services -->
+    <line x1="150" y1="200" x2="150" y2="280"/>
+    <line x1="150" y1="200" x2="350" y2="280"/>
+    <line x1="150" y1="200" x2="550" y2="280"/>
+    
+    <!-- Services → Cache -->
+    <line x1="350" y1="340" x2="350" y2="380"/>
+    <line x1="550" y1="340" x2="350" y2="380"/>
+    
+    <!-- Services → Database -->
+    <line x1="150" y1="340" x2="750" y2="380"/>
+    <line x1="350" y1="340" x2="750" y2="380"/>
+    <line x1="550" y1="340" x2="750" y2="380"/>
+    
+    <!-- Services → Message Queue -->
+    <line x1="350" y1="340" x2="750" y2="280"/>
+    <line x1="550" y1="340" x2="750" y2="280"/>
+  </g>
+  
+  <!-- Client/Users -->
+  <rect x="100" y="40" width="100" height="40" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+  <text x="150" y="65" font-family="Menlo, monospace" font-size="13" fill="#e0e0e0" text-anchor="middle" font-weight="500">Clients</text>
+  
+  <!-- API Gateway -->
+  <rect x="75" y="140" width="150" height="60" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+  <text x="150" y="165" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">API Gateway</text>
+  <text x="150" y="185" font-family="Menlo, monospace" font-size="11" fill="#8a99b0" text-anchor="middle">Load Balancer</text>
+  
+  <!-- Backend Services -->
+  <g>
+    <!-- Service 1 -->
+    <rect x="75" y="280" width="150" height="60" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+    <text x="150" y="305" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">User Service</text>
+    <text x="150" y="325" font-family="Menlo, monospace" font-size="11" fill="#8a99b0" text-anchor="middle">REST / gRPC</text>
+    
+    <!-- Service 2 -->
+    <rect x="275" y="280" width="150" height="60" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+    <text x="350" y="305" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">Order Service</text>
+    <text x="350" y="325" font-family="Menlo, monospace" font-size="11" fill="#8a99b0" text-anchor="middle">REST / gRPC</text>
+    
+    <!-- Service 3 -->
+    <rect x="475" y="280" width="150" height="60" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+    <text x="550" y="305" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">Payment Service</text>
+    <text x="550" y="325" font-family="Menlo, monospace" font-size="11" fill="#8a99b0" text-anchor="middle">REST / gRPC</text>
+  </g>
+  
+  <!-- Cache Layer -->
+  <rect x="275" y="380" width="150" height="60" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+  <text x="350" y="405" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">Cache Layer</text>
+  <text x="350" y="425" font-family="Menlo, monospace" font-size="11" fill="#8a99b0" text-anchor="middle">Redis / Memcached</text>
+  
+  <!-- Message Queue -->
+  <rect x="675" y="250" width="150" height="60" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+  <text x="750" y="275" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">Message Queue</text>
+  <text x="750" y="295" font-family="Menlo, monospace" font-size="11" fill="#8a99b0" text-anchor="middle">RabbitMQ / Kafka</text>
+  
+  <!-- Database -->
+  <rect x="675" y="380" width="150" height="60" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+  <text x="750" y="405" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">Database</text>
+  <text x="750" y="425" font-family="Menlo, monospace" font-size="11" fill="#8a99b0" text-anchor="middle">PostgreSQL / MySQL</text>
+  
+  <!-- Legend -->
+  <g>
+    <line x1="50" y1="520" x2="100" y2="520" stroke="#4a9eff" stroke-width="1.5"/>
+    <text x="110" y="525" font-family="Menlo, monospace" font-size="11" fill="#8a99b0">Service Communication</text>
+    
+    <rect x="50" y="545" width="40" height="25" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+    <text x="100" y="563" font-family="Menlo, monospace" font-size="11" fill="#8a99b0">Component</text>
+  </g>
+  
+  <!-- Optional: Data flow annotation -->
+  <text x="50" y="570" font-family="Menlo, monospace" font-size="10" fill="#6a7a8a">Request flow: → | Async events: ⊢ | Cache: ⟷</text>
+</svg>

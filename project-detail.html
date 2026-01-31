@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details - AI Portfolio</title>
+    <link rel="stylesheet" href="styles_v2.css">
+    <style>
+        /* =====================================================
+           CASE STUDY PAGE - Executive Density Styling
+           Tight spacing scale: 4 / 8 / 12 / 16 / 20 / 24
+           ===================================================== */
+        
+        /* Project Header - Compressed */
+        .project-header {
+            padding: 48px var(--spacing-lg) 40px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: white;
+        }
+
+        .project-header h1 {
+            color: white;
+            margin-bottom: 12px;
+            font-size: 1.75rem;
+            line-height: 1.25;
+        }
+
+        .project-header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            max-width: 720px;
+            line-height: 1.5;
+            margin-bottom: 0;
+        }
+
+        /* Project Body - Tightened */
+        .project-body {
+            padding: 40px var(--spacing-lg) 32px;
+        }
+
+        /* Section - Compressed margins */
+        .project-section {
+            margin-bottom: 32px;
+        }
+
+        .project-section h2 {
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .project-section p {
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        /* Architecture Diagram - Reduced padding */
+        .architecture-diagram {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            margin-bottom: 20px;
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            white-space: pre;
+            overflow-x: auto;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(139, 92, 246, 0.05));
+        }
+
+        /* Metrics Grid - Horizontal emphasis, tighter */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px 12px;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+
+        .metric-card:hover {
+            border-color: var(--color-primary);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .metric-card h4 {
+            color: var(--text-secondary);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .metric-card p {
+            font-size: 10px !important;
+            color: var(--text-secondary);
+            margin-top: 4px !important;
+            line-height: 1.3;
+        }
+
+        /* Tech Stack - Compact horizontal */
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .tech-stack-category {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 14px;
+        }
+
+        .tech-stack-category h4 {
+            color: var(--color-primary);
+            font-size: 0.75rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .tech-items {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .tech-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        /* Content Grid - Tighter */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        /* Content Block - Compressed */
+        .content-block {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            padding: 16px;
+            border-radius: 6px;
+        }
+
+        .content-block h3 {
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            line-height: 1.3;
+        }
+
+        .content-block p {
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .content-block ul {
+            list-style: none;
+            margin-left: 0;
+            margin-bottom: 0;
+        }
+
+        .content-block li {
+            padding: 4px 0;
+            padding-left: 16px;
+            position: relative;
+            font-size: 0.85rem;
+            line-height: 1.45;
+        }
+
+        .content-block li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--color-primary);
+            font-weight: bold;
+            font-size: 0.75rem;
+        }
+
+        /* Back Link - Tighter */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-4px);
+        }
+
+        /* Section divider notes - Compressed */
+        .project-section > p[style*="border-top"] {
+            margin-top: 16px !important;
+            padding-top: 12px !important;
+            font-size: 0.85rem !important;
+            line-height: 1.5 !important;
+        }
+
+        /* Inline margin overrides for content blocks */
+        .content-block[style*="margin-bottom"] {
+            margin-bottom: 12px !important;
+        }
+
+        .content-block[style*="margin-top"] {
+            margin-top: 12px !important;
+        }
+
+        /* Tech stack section subheadings */
+        .project-section h3[style*="margin-top"] {
+            margin-top: 16px !important;
+            margin-bottom: 10px !important;
+            font-size: 0.8rem !important;
+        }
+
+        /* Final CTA - Compressed */
+        .final-cta {
+            padding: 40px var(--spacing-lg);
+        }
+
+        .final-cta h2 {
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        .final-cta p {
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            max-width: 600px;
+        }
+
+        /* Key insight blocks */
+        .content-block[style*="border-left: 4px"] {
+            padding: 14px 16px 14px 14px !important;
+        }
+
+        /* Responsive - Maintain tightness */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            
+            .project-header {
+                padding: 32px var(--spacing-md) 28px;
+            }
+            
+            .project-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .project-body {
+                padding: 28px var(--spacing-md) 24px;
+            }
+            
+            .project-section {
+                margin-bottom: 24px;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            
+            .metric-value {
+                font-size: 26px;
+            }
+            
+            .content-block {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ====== NAVIGATION ====== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo">AI</span>
+                <span class="brand-text">Engineer</span>
+            </div>
+            <div class="nav-links">
+                <a href="index_v2.html" class="nav-link">Portfolio</a>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ====== BACK BUTTON ====== -->
+    <div class="section-container">
+        <a href="index_v2.html#projects" class="back-link">← Back to Projects</a>
+    </div>
+
+    <!-- ====== PROJECT HEADER ====== -->
+    <section class="project-header">
+        <div class="section-container">
+            <h1>Monolith to Microservices: A 18-Month Migration</h1>
+            <p>
+                Architectural transition enabling independent service deployments and team autonomy. 
+                Enabled faster release cycles, created organizational debt, taught us what actually matters in systems design.
+            </p>
+        </div>
+    </section>
+
+    <!-- ====== PROJECT DETAILS ====== -->
+    <section class="project-body">
+        <div class="section-container">
+            <!-- OVERVIEW SECTION -->
+            <div class="project-section">
+                <h2>Context: Why This Mattered</h2>
+                
+                <div class="content-grid">
+                    <div class="content-block">
+                        <h3>The System</h3>
+                        <p>
+                            A monolithic Java application: 2.5M lines of code, 15-year history, 5 teams. 
+                            Core data processing, customer APIs, analytics, reporting—all in one codebase.
+                        </p>
+                    </div>
+                    
+                    <div class="content-block">
+                        <h3>Why It Mattered</h3>
+                        <p>
+                            Company was expanding geographically. Infrastructure costs scaling linearly. 
+                            Teams were blocking each other on deployments. Single bug could take down all services.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROBLEM SECTION -->
+            <div class="project-section">
+                <h2>Problem: What Was Actually Broken</h2>
+                
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>Deployment Pain</h3>
+                    <ul>
+                        <li><strong>15 minute deployments</strong> for the entire system—everyone waited</li>
+                        <li>One team's change could regress another team's code</li>
+                        <li>Needed coordination meetings before any production push</li>
+                        <li>Releases were bottlenecks, not enablers</li>
+                    </ul>
+                </div>
+
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>Operational Risk</h3>
+                    <ul>
+                        <li>Database connection pool exhaustion took down customer-facing APIs</li>
+                        <li>Memory leaks in analytics module leaked heap, affecting core services</li>
+                        <li>No circuit breakers—cascading failures common</li>
+                        <li>MTTR was 30+ minutes because figuring out what broke took time</li>
+                    </ul>
+                </div>
+
+                <div class="content-block">
+                    <h3>Organizational Friction</h3>
+                    <ul>
+                        <li>5 teams on one codebase = constant merge conflicts</li>
+                        <li>Code review took 3-5 days (too much code, too many owners)</li>
+                        <li>Scaling individual services meant scaling the whole monolith</li>
+                        <li>Different teams needed different tech, stuck with Java everywhere</li>
+                    </ul>
+                </div>
+
+                <p style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-style: italic; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                    <strong>If nothing changed:</strong> Infrastructure costs would keep growing. Team velocity would decline. We'd eventually hit a scaling wall and be forced into a painful rewrite under time pressure.
+                </p>
+            </div>
+
+            <!-- DECISION SECTION -->
+            <div class="project-section">
+                <h2>Decision: What We Chose & Why</h2>
+                
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>Options Considered</h3>
+                    <ul>
+                        <li><strong>Strangler fig pattern</strong>—incrementally extract services from the monolith</li>
+                        <li><strong>Big rewrite</strong>—start over in Node.js or Go (rejected: too risky)</li>
+                        <li><strong>Vertical scaling</strong>—just buy bigger servers (rejected: unsustainable)</li>
+                        <li><strong>Service-oriented architecture</strong>—deploy the monolith behind a service gateway (rejected: doesn't solve team coordination)</li>
+                    </ul>
+                </div>
+
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>What We Rejected & Why</h3>
+                    <ul>
+                        <li>
+                            <strong>Kubernetes from day one:</strong> We didn't have Kubernetes experience. 
+                            Started with Docker + simple orchestration, upgraded later.
+                        </li>
+                        <li>
+                            <strong>Complete separation of data:</strong> Each service with its own database initially seemed right. 
+                            Later learned some shared reads are acceptable if you're careful about consistency.
+                        </li>
+                        <li>
+                            <strong>Async messaging everywhere:</strong> Tempting for decoupling. 
+                            Rejected for core operations that needed transactional guarantees.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="content-block">
+                    <h3>What We Actually Chose</h3>
+                    <ul>
+                        <li>Strangler fig: Extract services one at a time over 18 months</li>
+                        <li><strong>Java + Spring Boot</strong> for new services (team expertise)</li>
+                        <li><strong>gRPC</strong> for internal service communication (performance + simplicity)</li>
+                        <li><strong>PostgreSQL</strong> remains the source of truth (careful schema management)</li>
+                        <li><strong>Async for non-critical paths</strong> (events, analytics)</li>
+                        <li>Shared patterns library (standardize observability, auth, health checks)</li>
+                    </ul>
+                </div>
+
+                <p style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-style: italic; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                    <strong>Key constraint:</strong> We had to keep the system running for customers. This meant no "big bang" migrations, no weeks offline, no multi-month integration testing. Strangler fig let us deploy incrementally, test in production with gradual traffic shifts.
+                </p>
+            </div>
+
+            <!-- TRADEOFFS SECTION -->
+            <div class="project-section">
+                <h2>Tradeoffs: What Got Worse</h2>
+                
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>Operational Complexity Increased</h3>
+                    <ul>
+                        <li>20+ services to monitor instead of 1 application</li>
+                        <li>Now had to worry about network failures (services talking to each other)</li>
+                        <li>Distributed transactions are hard—we had to redesign compensating transactions</li>
+                        <li>Debugging cross-service issues takes longer (tracing is critical)</li>
+                    </ul>
+                </div>
+
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>Data Consistency Became Harder</h3>
+                    <ul>
+                        <li>Lost ACID guarantees across service boundaries</li>
+                        <li>Had to implement eventual consistency patterns (harder to reason about)</li>
+                        <li>Concurrency bugs we'd never seen before appeared in production</li>
+                        <li>Took 6 months to build our observability stack well enough to catch these</li>
+                    </ul>
+                </div>
+
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>Team Overhead Grew Significantly</h3>
+                    <ul>
+                        <li>ServiceA team now responsible for deploy, monitoring, on-call</li>
+                        <li>Each team needed to understand: logging, monitoring, alerting, runbooks</li>
+                        <li>Initially took 20% longer per team to own a service (skill ramp)</li>
+                        <li>Had to create shared infrastructure team (that's a new team)</li>
+                    </ul>
+                </div>
+
+                <div class="content-block">
+                    <h3>Network Latency Introduced</h3>
+                    <ul>
+                        <li>Monolith had 2ms p99 for most operations (in-process)</li>
+                        <li>Services now have 5-10ms network roundtrip per service boundary crossing</li>
+                        <li>A request that touched 3 services was now 15-30ms instead of 2ms</li>
+                        <li>Had to batch operations, cache aggressively—complexity increased</li>
+                    </ul>
+                </div>
+
+                <p style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-style: italic; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                    <strong>The fundamental tradeoff:</strong> We traded simplicity and consistency for autonomy and scalability. That's a real choice, not a win-win situation.
+                </p>
+            </div>
+
+            <!-- OUTCOME SECTION -->
+            <div class="project-section">
+                <h2>Outcome: What Improved (And What Didn't)</h2>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h4>Deployment Frequency</h4>
+                        <div class="metric-value">30x/day</div>
+                        <p>From 2x/week to per-service deploys</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Deploy Time</h4>
+                        <div class="metric-value">2 min</div>
+                        <p>From 15 min, includes testing</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Team Autonomy</h4>
+                        <div class="metric-value">100%</div>
+                        <p>Teams own their services end-to-end</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>MTTR (Incidents)</h4>
+                        <div class="metric-value">12 min</div>
+                        <p>From 30+ min, distributed tracing helps</p>
+                    </div>
+                </div>
+
+                <div class="content-block" style="margin-top: 16px; margin-bottom: 12px;">
+                    <h3>What Actually Improved</h3>
+                    <ul>
+                        <li><strong>Team velocity increased 40%</strong>—teams can deploy without coordination</li>
+                        <li><strong>Blast radius reduced</strong>—a bad deploy only affects one service, not everything</li>
+                        <li><strong>Cost efficiency improved</strong>—scale CPU for analytics, memory for data services independently</li>
+                        <li><strong>Hiring improved</strong>—teams can use different tech (one team uses Go, another Python)</li>
+                        <li><strong>Operational awareness grew</strong>—teams had to understand their systems better to own them</li>
+                    </ul>
+                </div>
+
+                <div class="content-block">
+                    <h3>What Still Isn't Perfect</h3>
+                    <ul>
+                        <li>
+                            <strong>Distributed debugging is hard:</strong> 
+                            We invested heavily in tracing, but it's still harder than local debugging in a monolith.
+                        </li>
+                        <li>
+                            <strong>Data consistency issues appear in production:</strong> 
+                            We test locally with one database. Production runs 20 services with eventual consistency. 
+                            Some bugs only show up at scale.
+                        </li>
+                        <li>
+                            <strong>Network latency is real:</strong> 
+                            We were naive about network performance. Shaving 1ms per service matters when you have 10 services.
+                        </li>
+                        <li>
+                            <strong>Operational burden on teams:</strong> 
+                            If you have 5 people in a team and each owns 4 services, on-call is frequent. 
+                            This is solvable (hire more) but it's a real cost.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- DECISIONS SECTION -->
+            <div class="project-section">
+                <h2>Key Architectural Decisions</h2>
+                
+                <div class="content-grid">
+                    <div class="content-block">
+                        <h3>gRPC for Service Communication</h3>
+                        <p>
+                            REST seemed appealing but gRPC gave us better performance (binary protocol) and simplicity (schema-driven). 
+                            REST might be fine if latency isn't critical; for us, every millisecond counted.
+                        </p>
+                    </div>
+                    
+                    <div class="content-block">
+                        <h3>Shared PostgreSQL (Carefully)</h3>
+                        <p>
+                            Each service has its own schema, but they share the database. 
+                            This allows read-only access for debugging without full polyglot databases. 
+                            Trade: less isolation, but better observability.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="content-block">
+                        <h3>Service Ownership Model</h3>
+                        <p>
+                            One team owns one service (or one team owns related services). 
+                            We initially tried "shared ownership"—disaster. Clarity matters more than flexibility.
+                        </p>
+                    </div>
+                    
+                    <div class="content-block">
+                        <h3>Patterns Library</h3>
+                        <p>
+                            Every service needed logging, tracing, health checks, graceful shutdown. 
+                            Built a shared library so teams didn't reinvent the wheel 20 times.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEARNINGS SECTION -->
+            <div class="project-section">
+                <h2>What This Taught Us</h2>
+                
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>Microservices Don't Solve Communication Problems</h3>
+                    <p>
+                        We thought services would isolate teams. Turns out: if people communicate well, they coordinate better. 
+                        If they don't, services add latency AND coordination overhead. The real win was forcing ownership clarity.
+                    </p>
+                </div>
+
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>Observability is Non-Negotiable</h3>
+                    <p>
+                        We underinvested initially. Couldn't debug. Wasted 2 months on distributed tracing setup that should have been done day one. 
+                        With 20 services, you are blind without proper logging, tracing, and metrics.
+                    </p>
+                </div>
+
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>Team Size Matters More Than Technology</h3>
+                    <p>
+                        A small team with a monolith will always be faster than a large team with services. 
+                        Microservices are an organizational scaling pattern, not a performance pattern. 
+                        Don't use them until you need them.
+                    </p>
+                </div>
+
+                <div class="content-block">
+                    <h3>Eventual Consistency is Harder Than It Looks</h3>
+                    <p>
+                        In the monolith, a transaction was atomic. Across services, you have to implement compensating transactions, 
+                        sagas, event sourcing. None of these are obvious. We had production bugs for months before the patterns clicked.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ARCHITECTURE SECTION -->
+            <div class="project-section">
+                <h2>System Architecture: Before & After</h2>
+                
+                <div class="architecture-diagram" style="background: #0f1419; min-height: 500px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                    <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
+                        <!-- TITLE -->
+                        <text x="600" y="40" font-family="Menlo, monospace" font-size="18" fill="#e0e0e0" text-anchor="middle" font-weight="600">Legacy Monolith → Microservices Architecture</text>
+                        
+                        <!-- DIVIDER LINE -->
+                        <line x1="600" y1="70" x2="600" y2="680" stroke="#4a9eff" stroke-width="1" opacity="0.3" stroke-dasharray="5,5"/>
+                        
+                        <!-- LEFT SIDE: LEGACY MONOLITH -->
+                        <text x="150" y="100" font-family="Menlo, monospace" font-size="14" fill="#ff6b6b" text-anchor="middle" font-weight="700">BEFORE: Monolithic</text>
+                        
+                        <rect x="30" y="130" width="320" height="380" fill="none" stroke="#ff6b6b" stroke-width="2" rx="4"/>
+                        <text x="190" y="165" font-family="Menlo, monospace" font-size="13" fill="#ff6b6b" text-anchor="middle" font-weight="600">Monolithic Application</text>
+                        <text x="190" y="182" font-family="Menlo, monospace" font-size="11" fill="#8a99b0" text-anchor="middle">(2.5M lines Java)</text>
+                        
+                        <!-- Internal components -->
+                        <rect x="50" y="210" width="130" height="45" fill="none" stroke="#ff6b6b" stroke-width="1.5" rx="2"/>
+                        <text x="115" y="230" font-family="Menlo, monospace" font-size="11" fill="#ff6b6b" text-anchor="middle" font-weight="600">User Service</text>
+                        <text x="115" y="245" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">tightly coupled</text>
+                        
+                        <rect x="200" y="210" width="130" height="45" fill="none" stroke="#ff6b6b" stroke-width="1.5" rx="2"/>
+                        <text x="265" y="230" font-family="Menlo, monospace" font-size="11" fill="#ff6b6b" text-anchor="middle" font-weight="600">Order Service</text>
+                        <text x="265" y="245" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">tightly coupled</text>
+                        
+                        <rect x="50" y="280" width="130" height="45" fill="none" stroke="#ff6b6b" stroke-width="1.5" rx="2"/>
+                        <text x="115" y="300" font-family="Menlo, monospace" font-size="11" fill="#ff6b6b" text-anchor="middle" font-weight="600">Payment Module</text>
+                        <text x="115" y="315" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">tightly coupled</text>
+                        
+                        <rect x="200" y="280" width="130" height="45" fill="none" stroke="#ff6b6b" stroke-width="1.5" rx="2"/>
+                        <text x="265" y="300" font-family="Menlo, monospace" font-size="11" fill="#ff6b6b" text-anchor="middle" font-weight="600">Analytics Module</text>
+                        <text x="265" y="315" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">tightly coupled</text>
+                        
+                        <rect x="50" y="350" width="130" height="45" fill="none" stroke="#ff6b6b" stroke-width="1.5" rx="2"/>
+                        <text x="115" y="370" font-family="Menlo, monospace" font-size="11" fill="#ff6b6b" text-anchor="middle" font-weight="600">Reporting Module</text>
+                        <text x="115" y="385" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">tightly coupled</text>
+                        
+                        <rect x="200" y="350" width="130" height="45" fill="none" stroke="#ff6b6b" stroke-width="1.5" rx="2"/>
+                        <text x="265" y="370" font-family="Menlo, monospace" font-size="11" fill="#ff6b6b" text-anchor="middle" font-weight="600">Core Business Logic</text>
+                        <text x="265" y="385" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">shared state</text>
+                        
+                        <!-- Tangled connection lines -->
+                        <g stroke="#ff6b6b" stroke-width="1" opacity="0.4" fill="none">
+                            <line x1="115" y1="255" x2="265" y2="255"/>
+                            <line x1="115" y1="280" x2="265" y2="280"/>
+                            <line x1="115" y1="310" x2="265" y2="310"/>
+                            <line x1="115" y1="350" x2="265" y2="350"/>
+                            <path d="M 180 260 Q 200 270 180 280"/>
+                            <path d="M 240 300 Q 220 310 240 320"/>
+                            <path d="M 170 330 Q 190 340 170 350"/>
+                        </g>
+                        
+                        <!-- Database (single) -->
+                        <rect x="50" y="540" width="280" height="70" fill="none" stroke="#ff6b6b" stroke-width="2" rx="3"/>
+                        <text x="190" y="575" font-family="Menlo, monospace" font-size="13" fill="#ff6b6b" text-anchor="middle" font-weight="600">Single PostgreSQL Database</text>
+                        <text x="190" y="595" font-family="Menlo, monospace" font-size="11" fill="#8a99b0" text-anchor="middle">All tables, all concerns, no isolation</text>
+                        
+                        <line x1="190" y1="510" x2="190" y2="540" stroke="#ff6b6b" stroke-width="1.5" opacity="0.6"/>
+                        
+                        <!-- Problems list -->
+                        <text x="30" y="650" font-family="Menlo, monospace" font-size="11" fill="#ff9999" font-weight="600">Problems:</text>
+                        <text x="50" y="670" font-family="Menlo, monospace" font-size="10" fill="#8a99b0">• 15-min deployments  • Merge conflicts  • No team autonomy</text>
+                        
+                        <!-- RIGHT SIDE: MICROSERVICES -->
+                        <text x="1050" y="100" font-family="Menlo, monospace" font-size="14" fill="#4a9eff" text-anchor="middle" font-weight="700">AFTER: Microservices</text>
+                        
+                        <rect x="950" y="130" width="200" height="60" fill="none" stroke="#4a9eff" stroke-width="2" rx="3"/>
+                        <text x="1050" y="157" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">API Gateway</text>
+                        <text x="1050" y="176" font-family="Menlo, monospace" font-size="10" fill="#8a99b0" text-anchor="middle">Load Balancer</text>
+                        
+                        <!-- Individual services -->
+                        <rect x="870" y="230" width="130" height="70" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="3"/>
+                        <text x="935" y="255" font-family="Menlo, monospace" font-size="11" fill="#4a9eff" text-anchor="middle" font-weight="600">User Service</text>
+                        <text x="935" y="275" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Team A</text>
+                        <text x="935" y="290" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Independent</text>
+                        
+                        <rect x="1030" y="230" width="130" height="70" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="3"/>
+                        <text x="1095" y="255" font-family="Menlo, monospace" font-size="11" fill="#4a9eff" text-anchor="middle" font-weight="600">Order Service</text>
+                        <text x="1095" y="275" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Team B</text>
+                        <text x="1095" y="290" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Independent</text>
+                        
+                        <rect x="870" y="330" width="130" height="70" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="3"/>
+                        <text x="935" y="355" font-family="Menlo, monospace" font-size="11" fill="#4a9eff" text-anchor="middle" font-weight="600">Payment Service</text>
+                        <text x="935" y="375" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Team C</text>
+                        <text x="935" y="390" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Independent</text>
+                        
+                        <rect x="1030" y="330" width="130" height="70" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="3"/>
+                        <text x="1095" y="355" font-family="Menlo, monospace" font-size="11" fill="#4a9eff" text-anchor="middle" font-weight="600">Analytics Service</text>
+                        <text x="1095" y="375" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Team D</text>
+                        <text x="1095" y="390" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Independent</text>
+                        
+                        <!-- gRPC communication lines -->
+                        <g stroke="#4a9eff" stroke-width="1.5" opacity="0.6" fill="none">
+                            <line x1="1050" y1="190" x2="935" y2="230"/>
+                            <line x1="1050" y1="190" x2="1095" y2="230"/>
+                            <line x1="935" y1="300" x2="1095" y2="330"/>
+                            <line x1="1095" y1="300" x2="935" y2="330"/>
+                        </g>
+                        
+                        <text x="990" y="320" font-family="Menlo, monospace" font-size="9" fill="#7cb342" text-anchor="middle">gRPC</text>
+                        
+                        <!-- Cache layer -->
+                        <rect x="870" y="440" width="130" height="50" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+                        <text x="935" y="461" font-family="Menlo, monospace" font-size="11" fill="#4a9eff" text-anchor="middle" font-weight="600">Cache Layer</text>
+                        <text x="935" y="478" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Redis</text>
+                        
+                        <!-- Message Queue -->
+                        <rect x="1030" y="440" width="130" height="50" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+                        <text x="1095" y="461" font-family="Menlo, monospace" font-size="11" fill="#4a9eff" text-anchor="middle" font-weight="600">Message Queue</text>
+                        <text x="1095" y="478" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Kafka</text>
+                        
+                        <!-- Database -->
+                        <rect x="870" y="540" width="130" height="70" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="2"/>
+                        <text x="935" y="570" font-family="Menlo, monospace" font-size="11" fill="#4a9eff" text-anchor="middle" font-weight="600">PostgreSQL</text>
+                        <text x="935" y="588" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Shared Schema</text>
+                        <text x="935" y="603" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">(Careful Reads)</text>
+                        
+                        <!-- Service-to-database connections -->
+                        <line x1="935" y1="400" x2="935" y2="440" stroke="#4a9eff" stroke-width="1" opacity="0.4"/>
+                        <line x1="935" y1="490" x2="935" y2="540" stroke="#4a9eff" stroke-width="1" opacity="0.4"/>
+                        <line x1="1095" y1="400" x2="935" y2="540" stroke="#4a9eff" stroke-width="1" opacity="0.4"/>
+                        
+                        <!-- Benefits list -->
+                        <text x="870" y="650" font-family="Menlo, monospace" font-size="11" fill="#7cb342" font-weight="600">Benefits:</text>
+                        <text x="870" y="670" font-family="Menlo, monospace" font-size="10" fill="#8a99b0">• 2-min deploys  • Team autonomy  • Isolated failures  • Independent scaling</text>
+                        
+                        <!-- Legend -->
+                        <line x1="50" y1="695" x2="80" y2="695" stroke="#ff6b6b" stroke-width="2"/>
+                        <text x="90" y="700" font-family="Menlo, monospace" font-size="10" fill="#8a99b0">Legacy Problems</text>
+                        
+                        <line x1="350" y1="695" x2="380" y2="695" stroke="#4a9eff" stroke-width="2"/>
+                        <text x="390" y="700" font-family="Menlo, monospace" font-size="10" fill="#8a99b0">Modern Architecture</text>
+                    </svg>
+                </div>
+
+                <div class="content-block" style="background: rgba(59, 130, 246, 0.05); border-left: 4px solid var(--color-primary); padding-left: 12px; margin-bottom: 16px;">
+                    <h3>Key Insight</h3>
+                    <p>The monolith had everything in one box with tangled dependencies. The microservices architecture separates concerns with clear boundaries, enabling teams to deploy independently and fail in isolation.</p>
+                </div>
+            </div>
+
+            <!-- REQUEST FLOW SECTION -->
+            <div class="project-section">
+                <h2>Backend Request Flow</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 12px; font-size: 0.9rem; line-height: 1.5;">
+                    How a production request travels through the system: from client through API gateway, service logic, caching layers, and database—with response path back to the user.
+                </p>
+                
+                <div class="architecture-diagram" style="background: #0f1419; min-height: 420px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                    <svg viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#4a9eff" />
+                            </marker>
+                            <marker id="arrowhead-return" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <polygon points="0 0, 10 3, 0 6" fill="#7cb342" />
+                            </marker>
+                        </defs>
+                        
+                        <!-- Title -->
+                        <text x="600" y="35" font-family="Menlo, monospace" font-size="16" fill="#e0e0e0" text-anchor="middle" font-weight="600">Backend Request Flow</text>
+                        
+                        <!-- Client -->
+                        <rect x="50" y="80" width="120" height="80" fill="none" stroke="#4a9eff" stroke-width="2" rx="4"/>
+                        <text x="110" y="115" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">Client</text>
+                        <text x="110" y="135" font-family="Menlo, monospace" font-size="10" fill="#8a99b0" text-anchor="middle">Browser / App</text>
+                        
+                        <!-- Arrow 1: Client → API Gateway -->
+                        <line x1="170" y1="120" x2="210" y2="120" stroke="#4a9eff" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        <text x="190" y="105" font-family="Menlo, monospace" font-size="9" fill="#7cb342" text-anchor="middle">HTTP/REST</text>
+                        
+                        <!-- API Gateway -->
+                        <rect x="210" y="80" width="140" height="80" fill="none" stroke="#4a9eff" stroke-width="2" rx="4"/>
+                        <text x="280" y="115" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">API Gateway</text>
+                        <text x="280" y="135" font-family="Menlo, monospace" font-size="10" fill="#8a99b0" text-anchor="middle">Route & Auth</text>
+                        
+                        <!-- Arrow 2: API Gateway → Service -->
+                        <line x1="350" y1="120" x2="390" y2="120" stroke="#4a9eff" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        <text x="370" y="105" font-family="Menlo, monospace" font-size="9" fill="#7cb342" text-anchor="middle">gRPC</text>
+                        
+                        <!-- Service -->
+                        <rect x="390" y="80" width="140" height="80" fill="none" stroke="#4a9eff" stroke-width="2" rx="4"/>
+                        <text x="460" y="115" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">Service</text>
+                        <text x="460" y="135" font-family="Menlo, monospace" font-size="10" fill="#8a99b0" text-anchor="middle">Business Logic</text>
+                        
+                        <!-- Arrow 3a: Service → Cache (read check) -->
+                        <line x1="460" y1="80" x2="460" y2="40" stroke="#4a9eff" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arrowhead)"/>
+                        <text x="485" y="60" font-family="Menlo, monospace" font-size="9" fill="#7cb342" text-anchor="start">check cache</text>
+                        
+                        <!-- Cache -->
+                        <rect x="390" y="-20" width="140" height="60" fill="none" stroke="#4a9eff" stroke-width="1.5" rx="3" stroke-dasharray="3,3"/>
+                        <text x="460" y="5" font-family="Menlo, monospace" font-size="11" fill="#4a9eff" text-anchor="middle" font-weight="600">Cache (Redis)</text>
+                        <text x="460" y="22" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">L1 Response</text>
+                        
+                        <!-- Cache hit arrow back to API Gateway -->
+                        <path d="M 540 20 Q 590 60 600 120" stroke="#7cb342" stroke-width="1.5" fill="none" marker-end="url(#arrowhead-return)"/>
+                        <text x="590" y="70" font-family="Menlo, monospace" font-size="9" fill="#7cb342" text-anchor="start">if cached</text>
+                        
+                        <!-- Arrow 4: Service → Database -->
+                        <line x1="530" y1="120" x2="570" y2="120" stroke="#4a9eff" stroke-width="2" marker-end="url(#arrowhead)"/>
+                        <text x="550" y="105" font-family="Menlo, monospace" font-size="9" fill="#7cb342" text-anchor="middle">SQL query</text>
+                        
+                        <!-- Database -->
+                        <rect x="570" y="80" width="140" height="80" fill="none" stroke="#4a9eff" stroke-width="2" rx="4"/>
+                        <text x="640" y="115" font-family="Menlo, monospace" font-size="12" fill="#4a9eff" text-anchor="middle" font-weight="600">Database</text>
+                        <text x="640" y="135" font-family="Menlo, monospace" font-size="10" fill="#8a99b0" text-anchor="middle">PostgreSQL</text>
+                        
+                        <!-- Arrow 5: Database → Service (response) -->
+                        <line x1="640" y1="160" x2="640" y2="200" stroke="#7cb342" stroke-width="2" marker-end="url(#arrowhead-return)"/>
+                        <text x="620" y="180" font-family="Menlo, monospace" font-size="9" fill="#7cb342" text-anchor="end">result set</text>
+                        
+                        <!-- Service processing -->
+                        <rect x="570" y="200" width="140" height="70" fill="none" stroke="#7cb342" stroke-width="1.5" rx="4"/>
+                        <text x="640" y="225" font-family="Menlo, monospace" font-size="11" fill="#7cb342" text-anchor="middle" font-weight="600">Process</text>
+                        <text x="640" y="240" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">&amp; Format</text>
+                        
+                        <!-- Arrow 6: Service → Cache (store) -->
+                        <path d="M 610 200 Q 570 100 540 40" stroke="#7cb342" stroke-width="1.5" fill="none" marker-end="url(#arrowhead-return)"/>
+                        <text x="560" y="110" font-family="Menlo, monospace" font-size="9" fill="#7cb342" text-anchor="end">store result</text>
+                        
+                        <!-- Arrow 7: Service → API Gateway -->
+                        <line x1="570" y1="235" x2="530" y2="235" stroke="#7cb342" stroke-width="2" marker-end="url(#arrowhead-return)"/>
+                        <text x="550" y="255" font-family="Menlo, monospace" font-size="9" fill="#7cb342" text-anchor="middle">response</text>
+                        
+                        <!-- API Gateway (on return path) -->
+                        <rect x="390" y="200" width="140" height="70" fill="none" stroke="#7cb342" stroke-width="1.5" rx="4"/>
+                        <text x="460" y="225" font-family="Menlo, monospace" font-size="11" fill="#7cb342" text-anchor="middle" font-weight="600">Format</text>
+                        <text x="460" y="240" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Response</text>
+                        
+                        <!-- Arrow 8: API Gateway → Client -->
+                        <line x1="390" y1="235" x2="350" y2="235" stroke="#7cb342" stroke-width="2" marker-end="url(#arrowhead-return)"/>
+                        <text x="370" y="255" font-family="Menlo, monospace" font-size="9" fill="#7cb342" text-anchor="middle">JSON</text>
+                        
+                        <!-- Client receives -->
+                        <rect x="50" y="200" width="120" height="70" fill="none" stroke="#7cb342" stroke-width="1.5" rx="4"/>
+                        <text x="110" y="225" font-family="Menlo, monospace" font-size="11" fill="#7cb342" text-anchor="middle" font-weight="600">Receives</text>
+                        <text x="110" y="240" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Data</text>
+                        
+                        <!-- Timeline -->
+                        <g opacity="0.5">
+                            <line x1="50" y1="350" x2="710" y2="350" stroke="#4a9eff" stroke-width="1"/>
+                            
+                            <circle cx="110" cy="350" r="4" fill="#4a9eff"/>
+                            <text x="110" y="375" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">T=0ms</text>
+                            
+                            <circle cx="280" cy="350" r="4" fill="#4a9eff"/>
+                            <text x="280" y="375" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">T=1ms</text>
+                            
+                            <circle cx="460" cy="350" r="4" fill="#4a9eff"/>
+                            <text x="460" y="375" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">T=2ms</text>
+                            
+                            <circle cx="640" cy="350" r="4" fill="#4a9eff"/>
+                            <text x="640" y="375" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">T=5ms</text>
+                            
+                            <circle cx="110" cy="350" r="4" fill="#7cb342"/>
+                            <text x="110" y="410" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">Response</text>
+                            <text x="110" y="425" font-family="Menlo, monospace" font-size="9" fill="#8a99b0" text-anchor="middle">T=15ms</text>
+                        </g>
+                        
+                        <!-- Legend -->
+                        <g>
+                            <line x1="50" y1="455" x2="90" y2="455" stroke="#4a9eff" stroke-width="2" marker-end="url(#arrowhead)"/>
+                            <text x="100" y="460" font-family="Menlo, monospace" font-size="10" fill="#8a99b0">Request</text>
+                            
+                            <line x1="280" y1="455" x2="320" y2="455" stroke="#7cb342" stroke-width="2" marker-end="url(#arrowhead-return)"/>
+                            <text x="330" y="460" font-family="Menlo, monospace" font-size="10" fill="#8a99b0">Response</text>
+                            
+                            <line x1="520" y1="455" x2="560" y2="455" stroke="#4a9eff" stroke-width="1" stroke-dasharray="3,3"/>
+                            <text x="570" y="460" font-family="Menlo, monospace" font-size="10" fill="#8a99b0">Cache Check</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="content-grid">
+                    <div class="content-block">
+                        <h3>Cache Hit Path (Fast)</h3>
+                        <p style="margin-bottom: 8px;">
+                            When data is already in Redis, the response is served directly from cache without hitting the database.
+                        </p>
+                        <ul style="font-size: 13px;">
+                            <li>Total latency: 4-5ms</li>
+                            <li>Bypasses database entirely</li>
+                            <li>Most requests follow this path</li>
+                            <li>Dramatically reduces load</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-block">
+                        <h3>Cache Miss Path (Full)</h3>
+                        <p style="margin-bottom: 8px;">
+                            First request for data goes to database, result is cached, future requests use cache.
+                        </p>
+                        <ul style="font-size: 13px;">
+                            <li>Total latency: 15-20ms</li>
+                            <li>Database query executed</li>
+                            <li>Result stored in cache</li>
+                            <li>Paid once, served many times</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DATA & FEATURES SECTION -->
+            <div class="project-section">
+                <h2>Migration Strategy: Strangler Fig Pattern</h2>
+                
+                <div class="content-grid">
+                    <div class="content-block">
+                        <h3>How We Extracted Services</h3>
+                        <ul>
+                            <li><strong>Step 1:</strong> Identify a subsystem (e.g., Billing)</li>
+                            <li><strong>Step 2:</strong> Build new microservice in parallel</li>
+                            <li><strong>Step 3:</strong> Add API gateway routing rule</li>
+                            <li><strong>Step 4:</strong> Route 10% of traffic to new service</li>
+                            <li><strong>Step 5:</strong> Monitor for differences (metrics, logs)</li>
+                            <li><strong>Step 6:</strong> Increase traffic to 100% over 2 weeks</li>
+                            <li><strong>Step 7:</strong> Remove from monolith</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-block">
+                        <h3>Why This Worked</h3>
+                        <ul>
+                            <li>Zero downtime for customers</li>
+                            <li>Easy rollback if issues found</li>
+                            <li>Actual production behavior revealed bugs</li>
+                            <li>Teams could learn on the job</li>
+                            <li>Incremental complexity—not all at once</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p style="margin-top: 16px; font-style: italic; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                    <strong>Total timeline:</strong> 18 months to extract 8 major services. Slower than a big rewrite, but zero production risk.
+                </p>
+            </div>
+
+            <!-- MODELS SECTION -->
+            <div class="project-section">
+                <h2>Technical Challenges We Faced</h2>
+                
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>Challenge 1: Transaction Boundaries</h3>
+                    <p style="margin-bottom: 8px;"><strong>The Problem:</strong> An order creation that involves 3 services couldn't be atomic anymore.</p>
+                    <p style="margin-bottom: 8px;"><strong>What We Tried:</strong> Two-phase commit (2PC). Slow, complex, still unsafe under failures.</p>
+                    <p><strong>What Actually Worked:</strong> Saga pattern with compensating transactions. If OrderService succeeds but PaymentService fails, OrderService needs to know and roll back. Took 3 months to implement correctly.</p>
+                </div>
+
+                <div class="content-block" style="margin-bottom: 12px;">
+                    <h3>Challenge 2: Network Latency</h3>
+                    <p style="margin-bottom: 8px;"><strong>The Problem:</strong> A request from API → CustomerService → BillingService → OrderService = 15ms instead of 2ms.</p>
+                    <p style="margin-bottom: 6px;"><strong>Solutions We Implemented:</strong></p>
+                    <ul>
+                        <li>Batch requests instead of individual calls</li>
+                        <li>Cache at service boundaries (Redis)</li>
+                        <li>Parallel gRPC calls where possible</li>
+                        <li>Accept stale data where acceptable (eventual consistency)</li>
+                    </ul>
+                </div>
+
+                <div class="content-block">
+                    <h3>Challenge 3: Debugging Production Issues</h3>
+                    <p style="margin-bottom: 8px;"><strong>The Problem:</strong> A customer reports slow page load. Which service is slow? In the monolith, you had stack traces. With services, you have distributed latency.</p>
+                    <p><strong>Solution:</strong> Invested heavily in distributed tracing (Jaeger). Every request gets a trace ID. You can follow it through all services. This was non-optional once services existed.</p>
+                </div>
+            </div>
+
+            <!-- RESULTS SECTION -->
+            <div class="project-section">
+                <h2>Measured Results</h2>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h4>Deployment Frequency</h4>
+                        <div class="metric-value">30x</div>
+                        <p>Per day vs 2x per week</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Deploy Time</h4>
+                        <div class="metric-value">2 min</div>
+                        <p>Down from 15 minutes</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>MTTR</h4>
+                        <div class="metric-value">12 min</div>
+                        <p>From 30+ minutes</p>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Deployment Risk</h4>
+                        <div class="metric-value">80%</div>
+                        <p>Reduced blast radius</p>
+                    </div>
+                </div>
+
+                <div class="content-block" style="margin-top: 16px; margin-bottom: 12px;">
+                    <h3>What This Enabled</h3>
+                    <ul>
+                        <li><strong>Team autonomy:</strong> Each team deploys when ready, without coordinating with 4 other teams</li>
+                        <li><strong>Independent scaling:</strong> If analytics needs 10x CPU, don't scale everything</li>
+                        <li><strong>Faster iteration:</strong> Teams can experiment without affecting production stability</li>
+                        <li><strong>Technology diversity:</strong> One team uses Go, another Python—not forced into one language</li>
+                        <li><strong>Incident isolation:</strong> A bad deploy in one service doesn't take down customer APIs</li>
+                    </ul>
+                </div>
+
+                <div class="content-block">
+                    <h3>Real Costs We Didn't Anticipate</h3>
+                    <ul>
+                        <li><strong>Operational knowledge:</strong> Each team now needs to understand observability, alerting, health checks</li>
+                        <li><strong>Network complexity:</strong> You're always debugging "why is this 50ms instead of 2ms?"</li>
+                        <li><strong>Test complexity:</strong> You can't easily test cross-service scenarios without a lot of infrastructure</li>
+                        <li><strong>On-call burden:</strong> If you own a service, you own being on-call for it</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TECH STACK SECTION -->
+            <div class="project-section">
+                <h2>Tech Stack & Infrastructure</h2>
+                
+                <h3 style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 16px; margin-bottom: 10px;">Service Development</h3>
+                <div class="tech-stack">
+                    <div class="tech-item">Java 17 + Spring Boot</div>
+                    <div class="tech-item">gRPC (service-to-service)</div>
+                    <div class="tech-item">REST APIs (external)</div>
+                    <div class="tech-item">PostgreSQL (shared schema)</div>
+                    <div class="tech-item">Redis (caching)</div>
+                </div>
+
+                <h3 style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 16px; margin-bottom: 10px;">Infrastructure & Deployment</h3>
+                <div class="tech-stack">
+                    <div class="tech-item">Docker (containerization)</div>
+                    <div class="tech-item">Docker Compose (local)</div>
+                    <div class="tech-item">Kubernetes (later migrated to)</div>
+                    <div class="tech-item">GitLab CI/CD</div>
+                    <div class="tech-item">Terraform (IaC)</div>
+                </div>
+
+                <h3 style="color: var(--text-secondary); font-size: 0.8rem; margin-top: 16px; margin-bottom: 10px;">Observability (Critical)</h3>
+                <div class="tech-stack">
+                    <div class="tech-item">Jaeger (distributed tracing)</div>
+                    <div class="tech-item">Prometheus (metrics)</div>
+                    <div class="tech-item">ELK Stack (logging)</div>
+                    <div class="tech-item">Grafana (dashboards)</div>
+                    <div class="tech-item">PagerDuty (alerting)</div>
+                </div>
+
+                <p style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); font-style: italic; color: var(--text-secondary); font-size: 0.85rem; line-height: 1.5;">
+                    <strong>Important note:</strong> The observability stack was built in parallel with services, not afterwards. Starting without it would have been a catastrophe.
+                </p>
+            </div>
+
+            <!-- LEARNINGS SECTION -->
+            <div class="project-section">
+                <h2>Key Learnings</h2>
+                
+                <div class="content-grid">
+                    <div class="content-block">
+                        <h3>Technical Insights</h3>
+                        <ul>
+                            <li>Feature engineering is 80% of the work</li>
+                            <li>Ensemble methods outperform single models</li>
+                            <li>Monitoring drift is critical in production</li>
+                            <li>Latency matters: optimize for P99</li>
+                            <li>Interpretability builds trust with stakeholders</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-block">
+                        <h3>Business Lessons</h3>
+                        <ul>
+                            <li>Start with business outcomes, not ML</li>
+                            <li>Measure impact in $ or operational metrics</li>
+                            <li>Explain features in business terms</li>
+                            <li>Iterate with stakeholder feedback</li>
+                            <li>Production systems > Research papers</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LINKS SECTION -->
+            <div class="project-section">
+                <h2>When to Use Microservices (And When Not To)</h2>
+                
+                <div class="content-grid">
+                    <div class="content-block">
+                        <h3>Good Signals for Microservices</h3>
+                        <ul>
+                            <li>Multiple teams working on same codebase</li>
+                            <li>Different scaling requirements (CPU vs memory)</li>
+                            <li>Different operational requirements (some critical, some best-effort)</li>
+                            <li>Different technology needs (one team needs Go, another Python)</li>
+                            <li>Organizational growth outpacing monolith scalability</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-block">
+                        <h3>Bad Reasons for Microservices</h3>
+                        <ul>
+                            <li>Sounds cool / resume building</li>
+                            <li>Other companies use them</li>
+                            <li>You think it will be faster (it won't initially)</li>
+                            <li>You want to learn Kubernetes (not the right reason)</li>
+                            <li>You're a small team (stay monolithic, seriously)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-block" style="margin-top: 16px; background: rgba(59, 130, 246, 0.05); border-left: 4px solid var(--color-primary); padding-left: 12px;">
+                    <h3>The Real Lesson</h3>
+                    <p>Microservices aren't about technology—they're about organizational structure. Don't optimize for distributed systems theory. Optimize for team autonomy and independent deployment. That's the win. Everything else is infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FINAL CTA ====== -->
+    <section class="final-cta">
+        <div class="section-container">
+            <h2>Architecture Decisions That Stick</h2>
+            <p>
+                This kind of work requires seeing past the hype, understanding real tradeoffs, 
+                and making decisions you can defend three years later. That's what architectural judgment is.
+            </p>
+            <div class="cta-buttons">
+                <a href="mailto:your.email@example.com" class="btn btn-primary btn-large">Get in Touch</a>
+                <a href="index_v2.html#projects" class="btn btn-secondary btn-large">View Other Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+        <div class="section-container">
+            <p>&copy; 2024 AI Engineer Portfolio. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="https://github.com" target="_blank">GitHub</a>
+                <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+                <a href="mailto:your.email@example.com">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script_v2.js"></script>
+</body>
+</html>

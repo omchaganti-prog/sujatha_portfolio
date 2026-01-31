@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversational AI Chatbot - Technical Deep-Dive</title>
+    <link rel="stylesheet" href="../styles_enterprise.css">
+</head>
+<body>
+    <!-- ====== NAVIGATION ====== -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index_enterprise.html" class="logo">← Back to Portfolio</a>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span class="toggle-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ====== HEADER ====== -->
+    <section class="project-header-section">
+        <div class="container">
+            <h1 class="page-title">Conversational AI Chatbot</h1>
+            <p class="page-subtitle">RAG-based customer support system integrated across 5 channels</p>
+            <div class="project-meta-info">
+                <span class="meta-badge">Beta</span>
+                <span class="meta-badge">45% automation rate</span>
+                <span class="meta-badge">10K+ messages/day</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== EXECUTIVE SUMMARY ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Executive Summary</h2>
+            <div class="summary-box">
+                <p>
+                    Built a retrieval-augmented generation (RAG) system using GPT-4 with a custom knowledge base to handle 
+                    customer support inquiries across WhatsApp, Slack, email, and web chat. Fully resolves 45% of inquiries 
+                    without human intervention while maintaining 95% first-response accuracy. Delivers $120K annual cost savings.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== PROBLEM ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">The Problem</h2>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <h3>High Volume</h3>
+                    <p class="stat">10K+</p>
+                    <p>Messages daily across 5 channels</p>
+                </div>
+                
+                <div class="problem-card">
+                    <h3>Slow Response</h3>
+                    <p class="stat">2+ hrs</p>
+                    <p>Average first response time</p>
+                </div>
+                
+                <div class="problem-card">
+                    <h3>Cost</h3>
+                    <p class="stat">$300K</p>
+                    <p>Annual support team cost</p>
+                </div>
+                
+                <div class="problem-card">
+                    <h3>Customer Churn</h3>
+                    <p class="stat">12%</p>
+                    <p>Of complaints cite slow support</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Why Existing Solutions Failed</h3>
+            <p>
+                Tried traditional rule-based FAQ bots (if "refund" in message → show refund policy). 
+                Failed because customers ask questions in hundreds of variations. Humans had to manually write rules—didn't scale.
+            </p>
+            <p>
+                Then tried fine-tuning a smaller model (DistilBERT) on support tickets. 
+                Worked for common questions but failed on edge cases and new product features.
+            </p>
+        </div>
+    </section>
+
+    <!-- ====== SOLUTION ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Solution: Retrieval-Augmented Generation</h2>
+
+            <h3 class="subsection-title">Why RAG?</h3>
+            <p>
+                <strong>RAG combines LLM intelligence with always-up-to-date knowledge.</strong> 
+                When a customer asks "How do I get a refund?", the system:
+            </p>
+            <ol class="decision-list">
+                <li>Searches the knowledge base for relevant documents (refund policy, FAQ, past support tickets)</li>
+                <li>Uses GPT-4 to synthesize a natural, conversational answer from retrieved documents</li>
+                <li>Updates to knowledge base instantly reflect in chatbot (no retraining needed)</li>
+            </ol>
+
+            <h3 class="subsection-title">Architecture</h3>
+            <div class="architecture-box">
+                <pre><code>Customer Message (WhatsApp/Slack/Email)
+              ↓
+        ┌─────────────────┐
+        │ Intent Classifier│  (Lightweight: 768-dim embeddings)
+        │ Determines       │  90% of queries match 20 core intents
+        │ routing logic    │
+        └────────┬────────┘
+                 ↓
+    ┌────────────────────────────┐
+    │ Knowledge Base Retrieval   │
+    │ (Vector Search - Pinecone) │  ← 5-10 most relevant docs
+    └────────────┬───────────────┘
+                 ↓
+    ┌────────────────────────────┐
+    │ RAG + Context Augmentation │
+    │ (GPT-4)                    │  ← Generate response
+    │                             │
+    │ System Prompt:             │
+    │ "You are helpful support   │
+    │ agent. Use knowledge base  │
+    │ to answer. Be concise."    │
+    └────────────┬───────────────┘
+                 ↓
+    ┌────────────────────────────┐
+    │ Response Scoring & QA      │
+    │ ├─ Confidence check        │
+    │ ├─ Policy compliance       │
+    │ └─ Escalation logic        │
+    └────────────┬───────────────┘
+                 ↓
+        Response sent to customer
+        (Or escalated to human if needed)</code></pre>
+            </div>
+
+            <h3 class="subsection-title">Component 1: Intent Classification</h3>
+            <div class="component-section">
+                <h4>Why a separate classifier?</h4>
+                <p>
+                    Direct vector search on all 10K+ documents is slow (500ms latency). 
+                    Lightweight intent classifier routes queries to appropriate knowledge source.
+                </p>
+                <h4>Implementation</h4>
+                <p>
+                    Fast intent classifier (DistilBERT fine-tuned on 5K support tickets). 
+                    Outputs: refund, shipping, billing, technical, product, etc.
+                </p>
+                <h4>Impact</h4>
+                <ul class="decision-list">
+                    <li>Reduces knowledge base search from 10K docs to ~500 docs (by intent)</li>
+                    <li>Latency reduced from 500ms to 150ms</li>
+                    <li>API calls to Pinecone reduced by 70%, saving $500/month</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Component 2: Knowledge Base Management</h3>
+            <div class="component-section">
+                <h4>Sources</h4>
+                <ul class="decision-list">
+                    <li>Product documentation (FAQ, troubleshooting guides)</li>
+                    <li>Support ticket resolutions (human-written solutions to past issues)</li>
+                    <li>Policy documents (refunds, returns, SLA)</li>
+                    <li>Blog posts and announcements</li>
+                </ul>
+                <h4>Storage & Indexing</h4>
+                <p>
+                    Documents chunked (500 tokens each, 50-token overlap) → converted to embeddings (text-embedding-3-small) → 
+                    stored in Pinecone vector database.
+                </p>
+                <h4>Freshness</h4>
+                <p>
+                    Knowledge base updated hourly. New support ticket resolutions reviewed by support lead, 
+                    added to KB if general interest (helps train bot).
+                </p>
+            </div>
+
+            <h3 class="subsection-title">Component 3: RAG with GPT-4</h3>
+            <div class="component-section">
+                <h4>Prompt Engineering</h4>
+                <p>
+                    Critical to success. Prompt instructs GPT-4 to:
+                </p>
+                <ul class="decision-list">
+                    <li>Only use information from retrieved documents (avoids hallucinations)</li>
+                    <li>Be helpful and friendly (match company tone)</li>
+                    <li>Ask clarifying questions if ambiguous</li>
+                    <li>Suggest escalation to human if issue requires judgment call</li>
+                </ul>
+                <h4>Confidence Scoring</h4>
+                <p>
+                    After GPT-4 generates response, check:
+                </p>
+                <ul class="decision-list">
+                    <li>Does response only use retrieved documents? (avoid hallucinations)</li>
+                    <li>Is confidence score > 0.8? (based on retrieval relevance + model uncertainty)</li>
+                    <li>If low confidence → escalate to human</li>
+                </ul>
+            </div>
+
+            <h3 class="subsection-title">Component 4: Multi-Channel Integration</h3>
+            <div class="component-section">
+                <h4>Unified Backend</h4>
+                <p>
+                    Single FastAPI backend serves all channels. Each channel (WhatsApp, Slack, email) has adapter:
+                </p>
+                <ul class="decision-list">
+                    <li><strong>WhatsApp:</strong> Twilio integration. Preserve conversation history across sessions.</li>
+                    <li><strong>Slack:</strong> Slack bot API. Thread-aware responses.</li>
+                    <li><strong>Email:</strong> Incoming email parsed. Response via SMTP. 4-hour SLA.</li>
+                    <li><strong>Web chat:</strong> Embedded iframe. Session-persistent.</li>
+                </ul>
+                <h4>Conversation Memory</h4>
+                <p>
+                    Multi-turn conversations: bot remembers previous messages in same thread. 
+                    Reduces repeated context (customer doesn't re-explain issue).
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== INFRASTRUCTURE ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Infrastructure & Operations</h2>
+
+            <h3 class="subsection-title">Tech Stack</h3>
+            <ul class="tech-list">
+                <li><strong>LLM:</strong> GPT-4 API (99.9% uptime SLA)</li>
+                <li><strong>Vector DB:</strong> Pinecone (serverless, auto-scaling)</li>
+                <li><strong>Intent Classifier:</strong> DistilBERT on HuggingFace Inference API</li>
+                <li><strong>Backend:</strong> FastAPI on AWS Lambda (async, scales to 1000s concurrent)</li>
+                <li><strong>Message Queue:</strong> SQS (for failed messages, retry logic)</li>
+                <li><strong>Monitoring:</strong> CloudWatch + DataDog (latency, cost, model performance)</li>
+            </ul>
+
+            <h3 class="subsection-title">Cost Management</h3>
+            <p>
+                LLM APIs are expensive. Optimizations:
+            </p>
+            <ul class="decision-list">
+                <li><strong>Cache common answers:</strong> Top 100 queries cached in Redis. 15% hit rate = 15% cost reduction.</li>
+                <li><strong>Batch non-urgent messages:</strong> Email inquiries batched, processed at night with cheaper model (GPT-3.5).</li>
+                <li><strong>Confidence filtering:</strong> Only send high-confidence responses to LLM. Low-confidence queries escalate immediately (don't waste tokens).</li>
+                <li><strong>Intent routing:</strong> As mentioned, reduces knowledge base search 10x.</li>
+            </ul>
+
+            <h3 class="subsection-title">Performance Tracking</h3>
+            <ul class="tech-list">
+                <li><strong>Latency:</strong> P50: 2.1s, P95: 4.5s, P99: 7.2s (acceptable for async chat)</li>
+                <li><strong>Availability:</strong> 99.7% (brief outages when GPT-4 has issues)</li>
+                <li><strong>Cost:</strong> ~$0.12 per message (vs $3-5 for human support)</li>
+                <li><strong>User satisfaction:</strong> 4.3/5 stars for bot responses (vs 4.5/5 for humans)</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ====== RESULTS ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Results & Impact</h2>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <h3>Automation Rate</h3>
+                    <p class="result-stat">45%</p>
+                    <p>Inquiries fully resolved by bot (no human needed)</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Accuracy</h3>
+                    <p class="result-stat">95%</p>
+                    <p>First response is helpful and factually correct</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Response Time</h3>
+                    <p class="result-stat">2 sec</p>
+                    <p>vs 2+ hours (human support)</p>
+                </div>
+
+                <div class="result-card">
+                    <h3>Cost Savings</h3>
+                    <p class="result-stat">$120K</p>
+                    <p>Annual savings from reduced support team</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Breakdown by Channel</h3>
+            <div class="component-section">
+                <h4>WhatsApp</h4>
+                <p>50% automation rate. High volume, mostly product questions. Customers appreciate instant response.</p>
+                
+                <h4>Slack (Enterprise Users)</h4>
+                <p>60% automation rate. Tech questions more structured. Fewer ambiguities.</p>
+                
+                <h4>Email</h4>
+                <p>35% automation rate. More complex issues, more context needed. Higher escalation rate.</p>
+                
+                <h4>Web Chat</h4>
+                <p>52% automation rate. Younger audience, receptive to bot. Good for pre-sales questions.</p>
+            </div>
+
+            <h3 class="subsection-title">Customer Feedback</h3>
+            <ul class="tech-list">
+                <li><strong>Positive:</strong> 92% of customers appreciate instant responses. "Got answer in 2 seconds instead of waiting 2 hours."</li>
+                <li><strong>Escalation quality:</strong> When bot escalates to human, they appreciate context provided. Reduces repeat explanations.</li>
+                <li><strong>Limitations:</strong> Bot sometimes too cautious, escalates low-confidence queries. Some customers prefer quick bot answer over perfect human answer.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ====== ENGINEERING DECISIONS ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Key Engineering Decisions</h2>
+
+            <div class="decision-block">
+                <h3>Decision 1: RAG vs Fine-tuning</h3>
+                <p>
+                    <strong>Fine-tuning:</strong> Train GPT-3.5 on 5K support ticket examples
+                </p>
+                <p>
+                    <strong>RAG:</strong> Use GPT-4 + vector search on knowledge base
+                </p>
+                <p>
+                    <strong>What we chose:</strong> RAG
+                </p>
+                <p>
+                    <strong>Why:</strong> Knowledge base changes weekly (new products, policy changes). 
+                    Fine-tuning would require retraining every week. RAG updates instantly—point new docs to knowledge base, done.
+                </p>
+                <p>
+                    <strong>Accuracy comparison:</strong> RAG 95% vs fine-tuning 92%. RAG is more accurate AND more flexible.
+                </p>
+            </div>
+
+            <div class="decision-block">
+                <h3>Decision 2: GPT-4 vs GPT-3.5 vs custom fine-tuned model</h3>
+                <p>
+                    <strong>Cost analysis:</strong>
+                </p>
+                <ul class="decision-list">
+                    <li>GPT-4: $0.15/response → $1500/day at 10K messages</li>
+                    <li>GPT-3.5: $0.02/response → $200/day</li>
+                    <li>Custom fine-tuned: $50/month API + $0.001/response = $80/day</li>
+                </ul>
+                <p>
+                    <strong>What we chose:</strong> GPT-4 for real-time, GPT-3.5 for batched (email)
+                </p>
+                <p>
+                    <strong>Why:</strong> GPT-4's superior reasoning is worth the cost. Better customer experience → higher satisfaction → higher retention. 
+                    ROI on $1500/day support system if it increases retention by 0.5%.
+                </p>
+            </div>
+
+            <div class="decision-block">
+                <h3>Decision 3: Confidence threshold for escalation</h3>
+                <p>
+                    <strong>Low threshold (70%):</strong> Bot answers more questions. Cost = hallucinations. Bad customer experience.
+                </p>
+                <p>
+                    <strong>High threshold (95%):</strong> Bot escalates most queries. Cost = human labor. But ensures accuracy.
+                </p>
+                <p>
+                    <strong>What we chose:</strong> Adaptive threshold based on category
+                </p>
+                <p>
+                    <strong>Why:</strong> Simple refund questions can be answered with 80% confidence. 
+                    Complex billing issues need 98% confidence. Tuned thresholds per intent.
+                </p>
+            </div>
+
+            <div class="decision-block">
+                <h3>Decision 4: Conversation memory</h3>
+                <p>
+                    <strong>Stateless:</strong> Each message standalone. Fast, simple. Misses context from multi-turn conversations.
+                </p>
+                <p>
+                    <strong>Stateful:</strong> Remember conversation history. Better responses but adds latency + storage.
+                </p>
+                <p>
+                    <strong>What we chose:</strong> Stateful with 5-message limit
+                </p>
+                <p>
+                    <strong>Why:</strong> Multi-turn conversations common (customer asks follow-up). 
+                    Stateless forced bot to re-explain, frustrating. 5-message limit prevents context window overflow while keeping latency acceptable.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== FUTURE ====== -->
+    <section class="detail-section">
+        <div class="container">
+            <h2 class="section-title">Future Improvements</h2>
+            <ul class="future-list">
+                <li><strong>Proactive support:</strong> Monitor customer behavior, suggest help before they ask (e.g., "Having trouble with X? Here's a guide.").</li>
+                <li><strong>Multi-language:</strong> Currently English-only. Expand to Spanish, French, Mandarin.</li>
+                <li><strong>Voice support:</strong> Phone support integration. Speech-to-text + RAG + text-to-speech.</li>
+                <li><strong>Sentiment analysis:</strong> Detect frustrated customers, prioritize escalation to experienced support agents.</li>
+                <li><strong>Knowledge base auto-generation:</strong> Use bot interactions to suggest new FAQ entries. Crowd-source from chat logs.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Satya. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <style>
+        /* Page-specific styles */
+        .project-header-section {
+            padding: var(--sp-3xl) var(--sp-lg);
+            background-color: var(--bg-2);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .page-title {
+            font-size: clamp(32px, 5vw, 48px);
+            margin-bottom: var(--sp-md);
+            font-weight: 800;
+        }
+
+        .page-subtitle {
+            font-size: var(--font-size-xl);
+            color: var(--text-2);
+            margin-bottom: var(--sp-lg);
+        }
+
+        .project-meta-info {
+            display: flex;
+            gap: var(--sp-md);
+            flex-wrap: wrap;
+        }
+
+        .meta-badge {
+            display: inline-block;
+            background-color: var(--bg);
+            border: 1px solid var(--border);
+            padding: var(--sp-sm) var(--sp-md);
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-sm);
+            color: var(--text-2);
+        }
+
+        .detail-section {
+            padding: var(--sp-3xl) var(--sp-lg);
+            background-color: var(--bg);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-box {
+            background-color: var(--accent-light);
+            border-left: 4px solid var(--accent-primary);
+            padding: var(--sp-lg);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-lg);
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--sp-lg);
+            margin: var(--sp-2xl) 0;
+        }
+
+        .problem-card {
+            background-color: var(--bg-2);
+            padding: var(--sp-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .problem-card h3 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--sp-md);
+            color: var(--text);
+        }
+
+        .stat {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin: var(--sp-md) 0;
+        }
+
+        .problem-card p {
+            font-size: var(--font-size-base);
+            color: var(--text-2);
+        }
+
+        .subsection-title {
+            font-size: var(--font-size-xl);
+            margin-top: var(--sp-2xl);
+            margin-bottom: var(--sp-lg);
+            font-weight: 700;
+        }
+
+        .architecture-box {
+            background-color: var(--bg-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--sp-lg);
+            overflow-x: auto;
+            margin: var(--sp-lg) 0;
+        }
+
+        .architecture-box code {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: var(--font-size-sm);
+            color: var(--text-2);
+            line-height: 1.5;
+        }
+
+        .component-section {
+            background-color: var(--bg-2);
+            padding: var(--sp-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            margin: var(--sp-lg) 0;
+        }
+
+        .component-section h4 {
+            color: var(--accent-primary);
+            margin-bottom: var(--sp-md);
+            font-size: var(--font-size-lg);
+        }
+
+        .component-section p {
+            margin-bottom: var(--sp-md);
+            line-height: 1.7;
+        }
+
+        .tech-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-md);
+            margin: var(--sp-lg) 0;
+        }
+
+        .tech-list li {
+            color: var(--text-2);
+            padding-left: var(--sp-md);
+            position: relative;
+        }
+
+        .tech-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: var(--sp-lg);
+            margin: var(--sp-2xl) 0;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--sp-lg);
+            text-align: center;
+        }
+
+        .result-card h3 {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--sp-md);
+            color: var(--text);
+        }
+
+        .result-stat {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin: var(--sp-md) 0;
+        }
+
+        .decision-block {
+            background-color: var(--bg-2);
+            padding: var(--sp-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            margin: var(--sp-lg) 0;
+        }
+
+        .decision-block h3 {
+            font-size: var(--font-size-lg);
+            color: var(--text);
+            margin-bottom: var(--sp-lg);
+        }
+
+        .decision-block p {
+            margin-bottom: var(--sp-md);
+            color: var(--text-2);
+        }
+
+        .decision-list {
+            list-style: none;
+            padding: 0 0 0 var(--sp-md);
+            margin: var(--sp-md) 0;
+        }
+
+        .decision-list li {
+            color: var(--text-2);
+            margin-bottom: var(--sp-sm);
+            position: relative;
+            padding-left: var(--sp-md);
+        }
+
+        .decision-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+        }
+
+        .future-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--sp-lg);
+            margin: var(--sp-lg) 0;
+        }
+
+        .future-list li {
+            background-color: var(--bg-2);
+            padding: var(--sp-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            color: var(--text-2);
+            line-height: 1.7;
+        }
+
+        .future-list strong {
+            color: var(--text);
+        }
+    </style>
+
+    <script src="../script_enterprise.js"></script>
+</body>
+</html>

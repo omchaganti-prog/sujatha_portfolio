@@ -1,0 +1,25 @@
+# Robots.txt - Instructions for Search Engine Crawlers
+# Last updated: January 17, 2026
+
+# Allow all crawlers to index the site
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*.json$ # Block JSON files from indexing
+
+# Sitemap location
+Sitemap: https://yourdomain.com/sitemap.xml
+
+# Crawl delay (be respectful - 1 second)
+Crawl-delay: 1
+
+# Specific rules for aggressive crawlers
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /

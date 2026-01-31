@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills & Tools Section</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Header */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            font-weight: 400;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Skills Container */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        /* Skill Category Card */
+        .skill-category {
+            background-color: #1a1a1a;
+            border: 1px solid #333333;
+            border-radius: 8px;
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            background-color: #252525;
+            border-color: #6366f1;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .skill-category h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Skill List */
+        .skill-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Individual Skill Badge */
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background-color: #2a2a2a;
+            border: 1px solid #444444;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: #d0d0d0;
+            transition: all 0.2s ease;
+            cursor: default;
+            white-space: nowrap;
+        }
+
+        .skill-badge:hover {
+            background-color: #333333;
+            border-color: #6366f1;
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(99, 102, 241, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* Learning Badge Style */
+        .skill-badge.learning {
+            background-color: transparent;
+            border: 1.5px solid #6366f1;
+            color: #9ca3af;
+            opacity: 0.85;
+        }
+
+        .skill-badge.learning:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: #ffffff;
+            opacity: 1;
+        }
+
+        /* Accent dot before skill */
+        .skill-badge::before {
+            content: '';
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            background-color: #6366f1;
+            border-radius: 50%;
+            opacity: 0.6;
+            transition: opacity 0.2s ease;
+        }
+
+        .skill-badge:hover::before {
+            opacity: 1;
+        }
+
+        .skill-badge.learning::before {
+            background-color: #6366f1;
+        }
+
+        /* Tagline at Bottom */
+        .section-tagline {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #808080;
+            font-style: italic;
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid #333333;
+        }
+
+        /* Responsive - Tablet */
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                margin-bottom: 40px;
+            }
+
+            .skill-category {
+                padding: 24px;
+            }
+
+            .skill-category h3 {
+                font-size: 1.15rem;
+                margin-bottom: 18px;
+            }
+
+            .skill-list {
+                gap: 8px;
+            }
+
+            .skill-badge {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Responsive - Mobile */
+        @media (max-width: 480px) {
+            .section {
+                padding: 40px 0;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .skill-category {
+                padding: 20px;
+            }
+
+            .skill-category h3 {
+                font-size: 1.05rem;
+                margin-bottom: 16px;
+            }
+
+            .skill-list {
+                gap: 6px;
+            }
+
+            .skill-badge {
+                padding: 5px 10px;
+                font-size: 0.85rem;
+            }
+
+            .section-tagline {
+                font-size: 0.85rem;
+                margin-top: 60px;
+                padding-top: 30px;
+            }
+        }
+
+        /* Accessibility */
+        .skill-badge:focus-visible {
+            outline: 2px solid #6366f1;
+            outline-offset: 2px;
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: more) {
+            .skill-badge {
+                border-width: 2px;
+            }
+
+            .skill-category {
+                border-width: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<section id="skills" class="section">
+    <div class="container">
+        
+        <!-- Section Header -->
+        <div class="section-header">
+            <h2 class="section-title">Skills & Tools</h2>
+            <p class="section-subtitle">Technologies I use and currently learn</p>
+        </div>
+
+        <!-- Skills Grid Container -->
+        <div class="skills-container">
+
+            <!-- Languages Category -->
+            <div class="skill-category">
+                <h3>Languages</h3>
+                <ul class="skill-list">
+                    <li><span class="skill-badge">HTML</span></li>
+                    <li><span class="skill-badge">CSS</span></li>
+                    <li><span class="skill-badge">JavaScript</span></li>
+                    <li><span class="skill-badge">TypeScript</span></li>
+                    <li><span class="skill-badge">Python</span></li>
+                    <li><span class="skill-badge">SQL</span></li>
+                </ul>
+            </div>
+
+            <!-- Frameworks & Libraries Category -->
+            <div class="skill-category">
+                <h3>Frameworks & Libraries</h3>
+                <ul class="skill-list">
+                    <li><span class="skill-badge">React</span></li>
+                    <li><span class="skill-badge">Next.js</span></li>
+                    <li><span class="skill-badge">Node.js</span></li>
+                    <li><span class="skill-badge">Express</span></li>
+                    <li><span class="skill-badge learning">Vue.js</span></li>
+                </ul>
+            </div>
+
+            <!-- Tools & Platforms Category -->
+            <div class="skill-category">
+                <h3>Tools & Platforms</h3>
+                <ul class="skill-list">
+                    <li><span class="skill-badge">Git</span></li>
+                    <li><span class="skill-badge">GitHub</span></li>
+                    <li><span class="skill-badge">VS Code</span></li>
+                    <li><span class="skill-badge">Figma</span></li>
+                    <li><span class="skill-badge">Docker</span></li>
+                    <li><span class="skill-badge">AWS</span></li>
+                </ul>
+            </div>
+
+            <!-- Currently Learning Category -->
+            <div class="skill-category">
+                <h3>Currently Learning</h3>
+                <ul class="skill-list">
+                    <li><span class="skill-badge learning">Advanced JavaScript</span></li>
+                    <li><span class="skill-badge learning">System Design</span></li>
+                    <li><span class="skill-badge learning">GraphQL</span></li>
+                    <li><span class="skill-badge learning">Web Performance</span></li>
+                </ul>
+            </div>
+
+            <!-- Databases Category -->
+            <div class="skill-category">
+                <h3>Databases</h3>
+                <ul class="skill-list">
+                    <li><span class="skill-badge">PostgreSQL</span></li>
+                    <li><span class="skill-badge">MongoDB</span></li>
+                    <li><span class="skill-badge">Firebase</span></li>
+                    <li><span class="skill-badge">Redis</span></li>
+                </ul>
+            </div>
+
+            <!-- Design & UX Category -->
+            <div class="skill-category">
+                <h3>Design & UX</h3>
+                <ul class="skill-list">
+                    <li><span class="skill-badge">Responsive Design</span></li>
+                    <li><span class="skill-badge">UI Principles</span></li>
+                    <li><span class="skill-badge">Accessibility (A11y)</span></li>
+                    <li><span class="skill-badge learning">UX Design Principles</span></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Tagline -->
+        <p class="section-tagline">Always learning and improving through real projects.</p>
+
+    </div>
+</section>
+
+</body>
+</html>
